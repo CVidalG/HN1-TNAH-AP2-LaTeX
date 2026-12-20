@@ -13,6 +13,10 @@
 - [cours/manipulations-td/](cours/manipulations-td/)
 - [template-edition-critique/](template-edition-critique/)
 - [template-memoire-ENC/](template-memoire-ENC/)
+- [templates-conferences/](templates-conferences/)
+  - [ACL/](templates-conferences/ACL/)
+  - [CHR/](templates-conferences/CHR/)
+  - [ICDAR/](templates-conferences/ICDAR/)
 
 ## Liens
 
