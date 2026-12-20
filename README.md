@@ -23,6 +23,7 @@
 - [Overleaf](https://www.overleaf.com)
 - [PLMlatex](https://plmlatex.math.cnrs.fr)
 - [TeXMaker](https://www.xm1math.net/texmaker/)
+- [Zotero](https://www.zotero.org)
 - [Documentation Overleaf](https://www.overleaf.com/learn)
 - [Templates Overleaf](https://www.overleaf.com/latex/templates)
 
