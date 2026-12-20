@@ -1,0 +1,146 @@
+% =============================================================================
+%  Annexes · Erreurs fréquentes, aide-mémoire
+% =============================================================================
+\section{Annexes · Erreurs fréquentes, aide-mémoire}
+
+% -----------------------------------------------------------------------------
+\subsection{Erreurs fréquentes}
+
+\begin{frame}[fragile]{Erreurs fréquentes (1/3)}
+\footnotesize
+\begin{tabular}{@{}P{0.4}P{0.27}P{0.27}@{}}
+  \toprule
+  \textbf{Message} & \textbf{Cause} & \textbf{Correction} \\
+  \midrule
+  \texttt{Undefined control sequence} & faute de frappe, ou package non chargé & corriger, ou charger le package \\
+  \midrule
+  \texttt{Misplaced alignment tab character \&} & \verb|&| hors d'un tableau (ou dans le \texttt{.bib}) & \verb|\&| \\
+  \midrule
+  aucun message, fin de ligne disparue & \verb|%| non protégé & \verb|\%| \\
+  \midrule
+  \texttt{Missing \$ inserted} & \verb|_| ou \verb|^| hors des maths & \verb|\_| \\
+  \midrule
+  \texttt{File ended while scanning use of …} & accolade non fermée & fermer l'accolade \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Erreurs fréquentes (2/3)}
+\footnotesize
+\begin{tabular}{@{}P{0.4}P{0.27}P{0.27}@{}}
+  \toprule
+  \textbf{Message} & \textbf{Cause} & \textbf{Correction} \\
+  \midrule
+  \texttt{\textbackslash begin\{…\} on input line … ended by \textbackslash end\{…\}} & environnement mal fermé & fermer dans l'ordre inverse \\
+  \midrule
+  \texttt{File `…' not found} & image : dossier, nom ou extension & vérifier le chemin exact \\
+  
+  \midrule
+  \texttt{Extra alignment tab has been changed to \textbackslash cr} & trop de \verb|&|, ou \verb|\\| oublié & une cellule de moins \\
+  \midrule
+  \textbf{??} ; \texttt{Reference … undefined} & étiquette inconnue & recopier l'étiquette, recompiler \\
+  \midrule
+  clé en gras ; \texttt{Citation … undefined} & clé absente du \texttt{.bib} & copier la clé exacte \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Erreurs fréquentes (3/3)}
+\footnotesize
+\begin{tabular}{@{}P{0.4}P{0.27}P{0.27}@{}}
+  \toprule
+  \textbf{Message} & \textbf{Cause} & \textbf{Correction} \\
+  \midrule
+  Biber : \texttt{syntax error} & virgule manquante dans le \texttt{.bib} & remettre la virgule \\
+  \midrule
+  \texttt{Option clash for package …} & package rechargé avec d'autres options & ne pas recharger un package du modèle \\
+  \midrule
+  \texttt{'\textbackslash bibliographystyle' invalid for 'biblatex'} & ancien système BibTeX & \verb|\printbibliography| \\
+  \midrule
+  \texttt{The fontspec package requires either XeTeX or LuaTeX} & mauvais compilateur & XeLaTeX ou LuaLaTeX \\
+  \midrule
+  \texttt{Can be used only in preamble} & préambule dans un fichier de chapitre & préambule dans le seul fichier principal \\
+  
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Aide-mémoire}
+
+\begin{frame}[fragile]{Aide-mémoire (1/3)}
+\footnotesize
+\begin{tabular}{@{}P{0.24}P{0.72}@{}}
+  \toprule
+  \textbf{Besoin} & \textbf{Code} \\
+  \midrule
+  Classe & \verb|\documentclass[12pt, a4paper]{article}| (report, book) \\
+  \midrule
+  Package & \verb|\usepackage[options]{nom}| \\
+  \midrule
+  Français, pdfLaTeX & \verb|\usepackage[T1]{fontenc}| \verb|\usepackage[french]{babel}| \\
+  \midrule
+  Police, Xe/LuaLaTeX & \verb|\usepackage{fontspec}| \verb|\setmainfont{TeX Gyre Termes}| \\
+  \midrule
+  Titre & \verb|\title{}| \verb|\author{}| \verb|\date{}| \verb|\maketitle| \\
+  \midrule
+  Titres & \verb|\chapter{}| \verb|\section{}| \verb|\subsection{}| \verb|\section*{}| \\
+  \midrule
+  Tables & \verb|\tableofcontents| \verb|\listoffigures| \verb|\listoftables| \\
+  \midrule
+  Styles & \verb|\textbf{}| \verb|\textit{}| \verb|\emph{}| \verb|\textsc{}| \verb|\texttt{}| \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Aide-mémoire (2/3)}
+\footnotesize
+\begin{tabular}{@{}P{0.24}P{0.72}@{}}
+  \toprule
+  \textbf{Besoin} & \textbf{Code} \\
+  \midrule
+  Tailles & \verb|{\small …}| \verb|{\large …}| \verb|{\Huge …}| \\
+  \midrule
+  Guillemets & \verb|\og texte\fg{}| \verb|\enquote{texte}| \\
+  \midrule
+  Espaces & \verb|~| insécable, \verb|\,| fine \\
+  \midrule
+  Exposant, indice & \verb|\textsuperscript{e}| \verb|\textsubscript{2}| \\
+  \midrule
+  Listes & \verb|itemize| \verb|enumerate| \verb|description| avec \verb|\item| \\
+  \midrule
+  Citation longue & \verb|\begin{quote} … \end{quote}| \\
+  \midrule
+  Note, lien & \verb|\footnote{}| \verb|\url{}| \verb|\href{url}{texte}| \\
+  \midrule
+  Image & \verb|\includegraphics[width=0.6\linewidth]{fichier}| \\
+  \midrule
+  Flottants & \verb|figure|, \verb|table| avec \verb|\caption{}| puis \verb|\label{}| \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Aide-mémoire (3/3)}
+\footnotesize
+\begin{tabular}{@{}P{0.24}P{0.72}@{}}
+  \toprule
+  \textbf{Besoin} & \textbf{Code} \\
+  \midrule
+  Tableau & \verb|\begin{tabular}{lcr}| ; \verb|&| ; \verb|\\| ; \verb|\toprule| \verb|\midrule| \verb|\bottomrule| \\
+  \midrule
+  Renvoi & \verb|\label{sec:x}| \verb|\ref{sec:x}| \verb|\pageref{sec:x}| \verb|\eqref{eq:x}| \\
+  \midrule
+  Maths & \verb|$…$| ; \verb|\[ … \]| ; \verb|\begin{equation}| \\
+  \midrule
+  TikZ & \verb|\begin{tikzpicture}| \verb|\draw| \verb|\node| \verb|\fill| \\
+  \midrule
+  Bibliographie & \verb|\addbibresource{x.bib}| \verb|\footcite[p.~12]{clé}| \verb|\printbibliography| \\
+  \midrule
+  Biblio par thème & \verb|\printbibliography[keyword=x, title={…}]| \\
+  \midrule
+  Index & \verb|\makeindex[name=x]| \verb|\index[x]{a!b}| \verb|\index{tri@affiché}| \verb|\printindex[x]| \\
+  \midrule
+  Plusieurs fichiers & \verb|\input{chapitres/chapitre1}| \\
+  \bottomrule
+\end{tabular}
+\end{frame}

@@ -1,0 +1,297 @@
+% =============================================================================
+%  Séance 2 · Objets et références
+% =============================================================================
+\section{Séance 2 · Objets et références}
+\planpartie
+
+% -----------------------------------------------------------------------------
+\subsection{Figures}
+
+\begin{frame}[fragile]{Une figure}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.66\textwidth}
+\begin{code}[Corps]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{assets/chameau-tete.jpg}
+  \caption{Mon chameau}
+  \label{fig:placeholder}
+\end{figure}
+\end{code}
+\footnotesize
+\begin{itemize}
+  \item \texttt{[htbp]} : ici, en haut, en bas, page à part.
+  \item \cs{label} toujours après \cs{caption}.
+  \item Légende sous une figure, au-dessus d'un tableau.
+  \item Fichiers sans espace ni accent ; la casse compte.
+  \item Pour tester : \cs{includegraphics\{example-image\}}.
+\end{itemize}
+\end{column}
+\begin{column}{0.3\textwidth}
+\begin{rendu}
+\centering
+\includegraphics[width=0.6\linewidth]{assets/chameau-tete.jpg}\par\smallskip
+\textsc{Figure} 1 -- Mon chameau
+\end{rendu}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Tableaux}
+
+\begin{frame}[fragile]{Un tableau}
+\begin{essaiV}[fontlower=\rmfamily\footnotesize]
+\begin{tabular}{|c||l|c|r|}
+  \hline
+  contenu 1 & contenucontenu 2 & contenu 5 & contenucontenu 6 \\ \hline
+  contenu 3 & contenu 4 & contenu 7 & contenu 8 \\
+  contenu 3 & contenu 4 & contenu 7 & contenu 8
+\end{tabular}
+\end{essaiV}
+\end{frame}
+
+\begin{frame}[fragile]{Syntaxe d'un tableau}
+\centering\footnotesize
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Code} & \textbf{Rôle} \\
+  \midrule
+  \texttt{l c r} & colonne alignée à gauche, centrée, à droite \\
+  \midrule
+  \texttt{p\{4cm\}} & colonne de 4~cm, retour à la ligne automatique \\
+  \midrule
+  \verb+|+ & filet vertical \\
+  \midrule
+  \verb|&| & passage à la cellule suivante \\
+  \midrule
+  \verb|\\| & fin de ligne \\
+  \midrule
+  \verb|\hline| & filet horizontal \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Un tableau flottant}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.385\textwidth}
+\begin{code}[Corps]
+\begin{table}[htbp]
+  \centering
+  \tiny
+  \begin{tabular}{|c||l|c|r|}
+    ...
+  \end{tabular}
+  \caption{Le titre de mon tableau}
+  \label{tab:placeholder}
+\end{table}
+\end{code}
+\end{column}
+\begin{column}{0.6\textwidth}
+\begin{rendu}
+\centering
+{\tiny
+\begin{tabular}{|c||l|c|r|}
+  \hline
+  contenu 1 & contenucontenu 2 & contenu 5 & contenucontenu 6 \\ \hline
+  contenu 3 & contenu 4 & contenu 7 & contenu 8 \\
+  contenu 3 & contenu 4 & contenu 7 & contenu 8
+\end{tabular}\par}
+\medskip
+\textsc{Table} 1 -- Le titre de mon tableau
+\end{rendu}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Un tableau avec booktabs}
+\begin{essaiV}[fontlower=\rmfamily\scriptsize, title={Code, puis rendu \hfill Préambule : \cs{usepackage\{booktabs\}}}]
+\begin{tabular}{l c r p{5cm}}
+  \toprule
+  Corpus  & Période    & Documents & Remarques \\
+  \midrule
+  Lettres & 1650--1700 & 1\,250    & Transcription manuelle. \\
+  Presse  & 1880--1914 & 12\,400   & OCR non corrigé. \\
+  \midrule
+  \multicolumn{2}{l}{\textbf{Total}} & 13\,650 & \\
+  \bottomrule
+\end{tabular}
+\end{essaiV}
+\end{frame}
+
+\begin{frame}{Tableaux : pièges}
+\begin{piege}[Pièges]
+\cas{Crochets vides : \cs{begin\{table\}[]}}
+\msg{No positions in optional float specifier}
+\remede{\texttt{[htbp]}}
+\cas{Trop de \texttt{\&}, ou \texttt{\textbackslash\textbackslash} oublié}
+\msg{Extra alignment tab has been changed to \textbackslash cr}
+\remede{une ligne de $n$ colonnes : $n-1$ \texttt{\&}, puis
+  \texttt{\textbackslash\textbackslash}}
+\end{piege}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Étiquettes et renvois}
+
+\begin{frame}[fragile]{Étiquettes et renvois}
+\begin{code}[Corps]
+\subsection{Ma sous partie efefefe}\label{sectionsurlesmachins}
+Maecenas cursus viverra lacus (voir section~\ref{sectionsurlesmachins}).
+In aliquam, augue at blandit sodales (voir tableau~\ref{tab:placeholder}).
+\end{code}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.41\textwidth}
+\begin{code}[Étiquette, numéro, page]
+% préfixes : sec: fig: tab: eq:
+\label{sec:intro}      % étiquette
+\ref{sec:intro}        % numéro
+\pageref{sec:intro}    % page
+\end{code}
+\small Les renvois demandent deux compilations.
+\end{column}
+\begin{column}{0.55\textwidth}
+\begin{rendu}
+\footnotesize
+Maecenas cursus viverra lacus (voir section I.8).\par
+In aliquam, augue at blandit sodales (voir tableau 1).
+\end{rendu}
+\begin{piege}
+\cas{?? dans le PDF}
+\cause{étiquette mal recopiée, ou une seule compilation}
+\remede{recopier l'étiquette exacte ; compiler deux fois}
+\end{piege}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Notes et liens}
+
+\begin{frame}[fragile]{Notes et liens}
+\begin{code}[Corps]
+porttitor\footnote{Une autre note de bas de page}.
+aliquet\footnote{\href{https://tex.stackexchange.com/questions/52368/how-can-i-insert-by-bib-file-into-my-tex-file}{Cliquer ici pour voir la page}}.
+sapien\footnote{Voir \url{https://www.overleaf.com/learn/latex/Font\_sizes\%2C\_families\%2C\_and\_styles}}.
+\end{code}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\begin{rendu}
+\dots\ porttitor\textsuperscript{1}. \dots\ aliquet\textsuperscript{2}.
+\dots\ sapien\textsuperscript{3}.\par
+\vspace*{1mm}\rule{0.4\linewidth}{0.4pt}\par
+\footnotesize
+1. Une autre note de bas de page\par
+2. Cliquer ici pour voir la page\par
+3. Voir \url{https://www.overleaf.com/learn/latex/Font\_sizes\%2C\_families\%2C\_and\_styles}
+\end{rendu}
+\end{column}
+\begin{column}{0.4\textwidth}
+\small Dans une note, \verb|%| et \verb|#| d'une adresse s'écrivent \verb|\%|
+et \verb|\#|.
+\begin{code}[Préambule : variantes]
+% liens sans cadre
+\usepackage[hidelinks]{hyperref}
+% notes de fin : \endnote{...},
+% puis \printendnotes
+\usepackage{enotez}
+\end{code}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Récupérer des références}
+
+\begin{frame}{Récupérer des références}
+\footnotesize
+\begin{tabular}{@{}P{0.16}P{0.5}P{0.28}@{}}
+  \toprule
+  \textbf{Source} & \textbf{Export} & \textbf{À vérifier} \\
+  \midrule
+  Zotero & clic droit sur une collection › Exporter la collection… › BibLaTeX ;
+    extension Better BibTeX : clés stables, fichier tenu à jour & type, champs vides \\
+  \midrule
+  Zenodo & page de l'enregistrement › Export › BibTeX & type, version, DOI \\
+  \midrule
+  Google Scholar & Citer › BibTeX & tout : casse, accents, type \\
+  \midrule
+  HAL & notice › Exporter › BibTeX & type, auteurs \\
+  \bottomrule
+\end{tabular}
+
+\medskip
+\small Le tout va dans un \texttt{.bib} du projet.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Bibliographie avec biblatex-enc}
+
+\begin{frame}[fragile]{biblatex-enc : le fichier .bib et le préambule}
+\begin{code}[Préambule, avant hyperref]
+\usepackage{csquotes}
+\usepackage[backend=biber, sorting=nyt, style=enc]{biblatex}
+\addbibresource{bibliography.bib}
+\end{code}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\begin{codebib}[bibliography.bib]
+@book{dupont2020,
+  author    = {Dupont, Jean},
+  title     = {Manuscrits et numérique},
+  publisher = {Éditions de l'École},
+  location  = {Paris},
+  year      = {2020},
+}
+\end{codebib}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{code}[Fin du document]
+\printbibliography[title=Bibliographie]
+\end{code}
+\small Compilation : LaTeX, Biber, LaTeX, LaTeX (Overleaf le fait seul).
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{biblatex-enc : citer}
+\begin{code}[Corps]
+Vivamus efficitur malesuada sapien, vel tempor nibh convallis a\footcite{dupont2020}.
+Curabitur tristique mauris non ante semper ornare\footcite{dupont2020}.
+Pellentesque lobortis odio sapien, at suscipit nunc egestas non\footcite[p.~50]{martin2018}.
+\end{code}
+\begin{rendu}
+\footnotesize
+\bib{1. Jean Dupont, \textit{Manuscrits et numérique}, Paris, 2020.}
+\bib{2. \textit{Ibid.}}
+\bib{3. Claire Martin, \enquote{La reconnaissance d'écriture manuscrite}, \textit{Revue
+d'humanités numériques}, 12 (2018), p. 45-67, p. 50.}
+\medskip
+{\large\bfseries Bibliographie}\par\smallskip
+\bib{\textsc{Dupont} (Jean), \textit{Manuscrits et numérique}, Paris, 2020.}
+\bib{\textsc{Martin} (Claire), \enquote{La reconnaissance d'écriture manuscrite}, \textit{Revue
+d'humanités numériques}, 12 (2018), p. 45-67.}
+\end{rendu}
+\end{frame}
+
+\begin{frame}[fragile]{biblatex-enc : autres appels}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.44\textwidth}
+\begin{code}[Autres appels]
+\cite{dupont2020}   % dans le texte
+\nocite{*}          % tout le .bib
+\end{code}
+\small Sans babel : guillemets anglais et \enquote{pp. 45–67}.
+\end{column}
+\begin{column}{0.52\textwidth}
+\begin{piege}[Pièges]
+\cas{\cs{bibliographystyle}, \cs{bibliography} : l'ancien BibTeX}
+\msg{'\textbackslash bibliographystyle' invalid for 'biblatex'}
+\remede{\cs{addbibresource} et \cs{printbibliography}}
+\cas{Clé absente du \texttt{.bib}}
+\effet{la clé s'imprime en gras}
+\remede{recopier la clé exacte}
+\end{piege}
+\end{column}
+\end{columns}
+\end{frame}

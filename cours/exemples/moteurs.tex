@@ -1,0 +1,50 @@
+% =============================================================================
+%  moteurs.tex : un même fichier, trois moteurs
+%  Compiler trois fois en changeant de compilateur :
+%    Overleaf / PLMlatex : Menu > Compilateur > pdfLaTeX, puis XeLaTeX, puis LuaLaTeX
+%    En local            : pdflatex moteurs   /   xelatex moteurs   /   lualatex moteurs
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}                 % fournit \ifPDFTeX, \ifXeTeX, \ifLuaTeX
+
+\ifPDFTeX
+  % --- pdfLaTeX : polices TeX, encodage T1 pour les accents -----------------
+  \usepackage[T1]{fontenc}
+\else
+  % --- XeLaTeX ou LuaLaTeX : polices OpenType via fontspec ------------------
+  \usepackage{fontspec}
+  % Police médiéviste (caractères MUFI), livrée avec TeX Live.
+  % On l'appelle par ses fichiers : XeLaTeX en local ne voit sinon que les
+  % polices installées sur l'ordinateur.
+  \setmainfont{Junicode}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    ItalicFont     = *-Italic,
+    BoldFont       = *-Bold,
+    BoldItalicFont = *-BoldItalic]
+  \newfontfamily\armenien{DejaVuSerif.ttf}   % une police qui contient l'arménien
+\fi
+\usepackage[french]{babel}         % fonctionne avec les trois moteurs
+
+\begin{document}
+
+\section*{Compilé avec
+  \ifPDFTeX pdf\LaTeX\fi\ifXeTeX Xe\LaTeX\fi\ifLuaTeX Lua\LaTeX\fi}
+
+Français : « Moyen Âge », œuvre, ça, Ève, 30~\%.
+
+\ifPDFTeX
+  En pdf\LaTeX, le grec, l'arménien ou les abréviations médiévales demandent
+  des packages particuliers. Décommentez la ligne suivante pour voir l'erreur
+  « Unicode character … not set up for use with LaTeX ».
+
+  % Grec : μῆνιν ἄειδε θεά
+\else
+  Grec : μῆνιν ἄειδε θεά.
+
+  Arménien : {\armenien Ի սկզբանէ էր Բանն}.
+
+  Abréviations médiévales (MUFI) : ꝑ ꝓ ꝗ ꝯ ꝫ ſ.
+\fi
+
+\end{document}

@@ -1,0 +1,178 @@
+%% ============================================================================
+%%  Template d'édition critique bilingue : latin | français, deux colonnes
+%%  Moteur : LuaLaTeX      Bibliographie : biber
+%%  Compilation (reledmac a besoin de plusieurs passes) :
+%%      lualatex edition-critique
+%%      biber    edition-critique
+%%      lualatex edition-critique
+%%      lualatex edition-critique      (une 4e passe si les numéros de ligne bougent)
+%%  Contenu entièrement fictif : à remplacer par votre texte.
+%% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+%% --- Police, langues, mise en page -----------------------------------------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}          % livrée avec TeX Live ; aucune police imposée
+\usepackage[latin,main=french]{babel}   % le latin est activé dans la colonne de gauche
+\usepackage[a4paper,left=3.2cm,right=2cm,top=2.2cm,bottom=2.6cm]{geometry}
+% marge gauche large : elle accueille les numéros de ligne
+
+%% --- Bibliographie ---------------------------------------------------------
+\usepackage[backend=biber, sorting=nyt, style=enc]{biblatex}
+\addbibresource{apparat.bib}
+
+%% --- reledmac / reledpar (reledpar se charge APRÈS reledmac) ----------------
+\usepackage{reledmac}
+\usepackage{reledpar}
+
+%% ============================================================================
+%%  MACROS TYPOGRAPHIQUES : un seul endroit pour changer l'aspect
+%%  (Pas de \xspace : on écrit \om{} \sigT dans les notes, c'est plus sûr
+%%   dans les arguments traités par reledmac.)
+%% ============================================================================
+
+% --- Sigles des témoins ------------------------------------------------------
+\newcommand{\sigfont}[1]{\textit{#1}}      % <- typographie des sigles (ex. \textsc{#1})
+\newcommand{\sig}[1]{\sigfont{#1}}
+\newcommand{\sigT}{\sig{T}}                % témoin T (manuscrit de base)
+\newcommand{\sigV}{\sig{V}}                % témoin V
+
+% --- Abréviations de l'apparat ----------------------------------------------
+\newcommand{\abbrfont}[1]{\textit{#1}}     % <- typographie des abréviations
+\newcommand{\om}{\abbrfont{om.}}
+\newcommand{\addmarg}{\abbrfont{add. in marg.}}
+\newcommand{\correx}{\abbrfont{corr. ex}}
+
+% --- Changement de folio : marque dans le texte ------------------------------
+\newcommand{\foliofont}[1]{\textbf{\footnotesize #1}}
+\newcommand{\folio}[1]{\,\textbar\,\foliofont{f.~#1}\,}
+% Variante en marge (à tester, rendu dépendant de la mise en colonnes) :
+% \newcommand{\folio}[1]{\textbar\ledrightnote{\foliofont{f.~#1}}}
+
+%% ============================================================================
+%%  RÉGLAGES DES SÉRIES DE NOTES  (A, B, C existent par défaut dans reledmac)
+%%    A = apparat des variantes   (paragraphe continu, lemme + « ] »)
+%%    B = apparat des sources     (paragraphe continu, lemme + « ] »)
+%%    C = commentaire             (une note par ligne, lemme en italique + « : »)
+%% ============================================================================
+\Xarrangement[A]{paragraph}
+\Xarrangement[B]{paragraph}
+\Xarrangement[C]{normal}
+
+\Xlemmaseparator[A]{\rbracket}             % « ] » (valeur par défaut, rendue explicite)
+\Xlemmaseparator[B]{\rbracket}
+\Xlemmafont[C]{\itshape}                   % lemme du commentaire en italique
+\Xlemmaseparator[C]{~:}                    % « fames : … » (espace insécable avant « : »)
+
+\Xparafootsep[A]{\ \textbar\ }             % séparateur « | » entre notes A
+\Xparafootsep[B]{\ \textbar\ }
+
+\Xnotefontsize[A]{\footnotesize}
+\Xnotefontsize[B]{\footnotesize}
+\Xnotefontsize[C]{\footnotesize}
+
+%% --- Numérotation des lignes : de 5 en 5, sans suffixe « R » à droite --------
+\firstlinenum{5}
+\linenumincrement{5}
+\linenummargin{left}
+\setRlineflag{}                            % supprime le « R » des lignes de la colonne droite
+
+%% --- Largeur des colonnes (défaut : 0,45 \textwidth chacune) -----------------
+\setlength{\Lcolwidth}{0.46\textwidth}
+\setlength{\Rcolwidth}{0.46\textwidth}
+
+%% ============================================================================
+\begin{document}
+
+\section*{Édition critique : \textit{Chronicon exemplare} (texte fictif)}
+
+%% --- Conspectus siglorum -----------------------------------------------------
+\subsection*{Conspectus siglorum}
+\begin{description}
+  \item[\sigT] Troyes, Bibliothèque municipale, ms.\ fictif 123, XII\textsuperscript{e} s.\ (manuscrit de base).
+  \item[\sigV] Vendôme, Bibliothèque municipale, ms.\ fictif 45, XIII\textsuperscript{e} s.
+\end{description}
+
+\subsection*{Abréviations}
+\begin{description}
+  \item[\om] \textit{omittit} / \textit{omittunt}
+  \item[\addmarg] \textit{additum in margine}
+  \item[\correx] \textit{correctum ex}
+\end{description}
+
+\subsection*{Texte et traduction}
+
+%% ============================================================================
+%%  ENVIRONNEMENT pairs : côté gauche = latin, côté droit = français.
+%%  Règles reledpar :
+%%    - même nombre de \pstart ... \pend de chaque côté ;
+%%    - \Columns se place APRÈS \end{pairs} (et non à l'intérieur).
+%% ============================================================================
+\begin{pairs}
+
+%% ----------------------------- LATIN (gauche) -------------------------------
+\begin{Leftside}
+\selectlanguage{latin}
+\beginnumbering
+
+\pstart
+Anno sexto post obitum patris, rex Odo, vir
+\edtext{prudens}{\Afootnote{\om{} \sigT}}                 % om.
+et pius, regnum suum diu pacifice
+\edtext{rexit}{\Afootnote{regebat \sigT}}.                % variante simple
+Sed cum
+\edtext{messis}{\Bfootnote{Cf.\ \cite[12]{chronicon}.}}   % série B : source
+agros desereret et
+\edtext{fames}{\Cfootnote{Sur cette famine, voir \cite{martin2008}.}}% série C : commentaire
+magna per provincias grassaretur,
+% \edtext imbriqué : « et » (intérieur) dans « episcopos et barones » (extérieur)
+\edtext{episcopos \edtext{et}{\Afootnote{\om{} \sigV}} barones}%
+  {\Afootnote{barones et episcopos \sigT}}
+convocavit
+\edtext{in civitate Carnotensi}%
+  {\lemma{in \dots{} Carnotensi}\Afootnote{apud Carnotum \sigV}}. % \lemma : lemme abrégé
+\pend
+
+\pstart
+Ibi, ut ferunt, rex populo suo frumentum dispensavit, et
+\edtext{pauperes}{\Afootnote{\correx{} pauperis \sigT}}  % corr. ex
+benedixerunt ei.
+\folio{12v}                                                % changement de folio
+\edtext{Dominus}{\Afootnote{deus \addmarg{} \sigV}}         % add. in marg.
+\edtext{autem}{\Bfootnote{Cf.\ \cite[101--104]{garnier1999}.}}
+misertus est terrae, et abundantia rediit in regnum.
+\pend
+
+\endnumbering
+\end{Leftside}
+
+%% ----------------------------- FRANÇAIS (droite) ----------------------------
+\begin{Rightside}
+\beginnumbering
+
+\pstart
+La sixième année après la mort de son père, le roi Odon, homme prudent et
+pieux, avait longtemps gouverné son royaume en paix. Mais comme la moisson
+désertait les champs et qu'une grande famine sévissait dans les provinces,
+il convoqua les évêques et les barons dans la ville de Chartres.
+\pend
+
+\pstart
+Là, dit-on, le roi distribua du blé à son peuple, et les pauvres le
+bénirent.
+\folio{12v}
+Le Seigneur, à son tour, prit pitié de la terre, et l'abondance revint
+dans le royaume.
+\pend
+
+\endnumbering
+\end{Rightside}
+
+\end{pairs}
+\Columns   % <- après \end{pairs} : texte en deux colonnes sur la même page
+
+%% --- Bibliographie -----------------------------------------------------------
+\nocite{*}   % pour que les 4 entrées fictives apparaissent ; à retirer ensuite
+\printbibliography[title={Bibliographie}]
+
+\end{document}

@@ -1,0 +1,186 @@
+% =============================================================================
+%  preambule.tex : thème commun des diapositives du cours LaTeX
+%  (cours commun HN1 – TNAH – AP2). Chargé par \input{preambule}, juste après
+%  \documentclass[aspectratio=169,11pt,usepdftitle=false]{beamer}, dans chaque fichier principal.
+%  Les rendus sont composés en Latin Modern, la police par défaut de LaTeX.
+%  Image : ../manipulations-td/assets/chameau-tete.jpg
+% =============================================================================
+
+\usefonttheme{professionalfonts}
+
+\usepackage{fontspec}
+\setsansfont{FiraSans}[Extension=.otf, UprightFont=*-Regular,
+  ItalicFont=*-Italic, BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic]
+\setmainfont{Latin Modern Roman}
+\setmonofont{Inconsolatazi4}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+\usepackage{booktabs, array, multicol}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+\graphicspath{{../manipulations-td/}}
+
+% --- Thème : noir et gris, une couleur d'accent (celle des commandes) ---------------
+\definecolor{balise}{RGB}{20,80,150}
+\colorlet{accent}{balise}   % thème tout en gris : \colorlet{accent}{black!70}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm, text margin right=7mm}
+\setbeamercolor{normal text}{fg=black, bg=white}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+% Titre de diapositive, souligné d'un filet gris qui commence par un trait d'accent
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, leftskip=7mm, rightskip=7mm]{frametitle}
+    \vskip 2.2mm
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \nointerlineskip\vskip 1.2mm
+    \moveright 7mm\hbox{{\color{accent}\rule{14mm}{1.4pt}}%
+      {\color{black!15}\rule[0.55pt]{\dimexpr\paperwidth-28mm\relax}{0.3pt}}}%
+  \end{beamercolorbox}%
+  \vskip 0.2mm}
+\newcommand{\seance}{}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace*{7mm}{\color{black!45}\tiny\seance}\hfill
+    {\color{black!45}\tiny\insertframenumber}\hspace*{7mm}}\vspace*{2.5mm}}
+% Pages de titre et de partie : bandeau d'accent à gauche, signe en filigrane
+\newcommand{\bandeau}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[accent] (current page.north west) rectangle ([xshift=5mm]current page.south west);
+    \node[anchor=south east, inner sep=0pt, text=black!8,
+      font=\fontsize{170}{170}\selectfont\bfseries]
+      at ([xshift=-12mm, yshift=8mm]current page.south east) {#1};
+  \end{tikzpicture}}
+% Page de partie : filigrane, surtitre, titre
+\newcommand{\separateur}[3]{%
+  \renewcommand{\seance}{#2 · #3}%
+  \begin{frame}[plain]
+    \bandeau{#1}%
+    \vfill
+    \hspace*{5mm}\begin{minipage}{0.8\textwidth}\raggedright
+      {\large\color{black!55}#2}\par\smallskip
+      \parbox{0.68\linewidth}{\raggedright\huge\bfseries #3}
+    \end{minipage}
+    \vfill
+  \end{frame}}
+% Page de titre d'un support : filigrane, ligne du cours, surtitre, titre
+\newcommand{\cours}{LaTeX pour les humanités · Cours commun HN1 – TNAH – AP2}
+\newcommand{\pagedetitre}[4]{%
+  \renewcommand{\seance}{#3 · #4}%
+  \begin{frame}[plain]
+    \bandeau{#1}%
+    \vfill
+    \hspace*{5mm}\begin{minipage}{0.8\textwidth}\raggedright
+      {\small\color{black!55}#2}\par\bigskip
+      {\large\color{black!55}#3}\par\smallskip
+      \parbox{0.68\linewidth}{\raggedright\huge\bfseries #4}\par\bigskip
+      {\small\color{black!60}Chahan Vidal-Gorène · École nationale des chartes · décembre 2026}
+    \end{minipage}
+    \vfill
+  \end{frame}}
+% Plans : table des matières cliquable ; parties et sous-parties en signets du PDF
+\setbeamertemplate{section in toc}{\inserttocsection\par}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\hangindent=1em\textbullet\enspace\inserttocsubsection\par}
+\setbeamerfont{section in toc}{series=\bfseries}
+\setbeamerfont{subsection in toc}{size=\normalsize}
+\hypersetup{bookmarksopen=true}
+% Plan d'une partie : ses sous-parties
+\newcommand{\planpartie}{%
+  \begin{frame}{Plan}
+    \tableofcontents[currentsection, sectionstyle=hide/hide,
+      subsectionstyle=show/show/hide]
+  \end{frame}}
+
+% --- Code : commandes en couleur, commentaires en gris -----------------------------
+% Option toutescs : colore toutes les commandes, pas seulement celles que
+% listings connaît (\personne, \footcite...).
+\makeatletter
+\lst@Key{toutescs}{false}[t]{\lstKV@SetIf{#1}\lst@iftoutescs}
+\lst@AddToHook{Output}{\lst@iftoutescs
+  \ifx\lst@currstyle\relax \ifx\lst@lastother\lstum@backslash
+    \let\lst@thestyle\lst@texcsstyle \fi\fi\fi}
+\makeatother
+\lstdefinestyle{tex}{language=[LaTeX]TeX, basicstyle=\scriptsize\ttfamily,
+  columns=fullflexible, keepspaces, upquote, breaklines, extendedchars=true,
+  texcsstyle=*\color{balise}, toutescs, commentstyle=\color{black!55}}
+\lstdefinelanguage{bibtex}{alsoletter={@}, sensitive=false, morecomment=[l]\%,
+  morekeywords={@book,@collection,@incollection,@article,@inproceedings,
+    @thesis,@online,@report,@manual,@misc},
+  morekeywords=[2]{author,editor,title,booktitle,journaltitle,journal,volume,
+    pages,year,location,address,publisher,institution,school,type,url,urldate,
+    doi,keywords}}
+\lstdefinestyle{bib}{language=bibtex, basicstyle=\scriptsize\ttfamily,
+  columns=fullflexible, keepspaces, upquote, breaklines, extendedchars=true,
+  keywordstyle=\color{balise}, keywordstyle=[2]\color{balise},
+  commentstyle=\color{black!55}}
+\lstdefinestyle{sh}{basicstyle=\scriptsize\ttfamily, columns=fullflexible,
+  keepspaces, upquote, morecomment=[l]\#, commentstyle=\color{black!55},
+  morekeywords={latexmk,pdflatex,lualatex,xelatex,biber,makeindex},
+  keywordstyle=\color{balise}}
+\lstdefinestyle{prompt}{basicstyle=\fontsize{8}{9.2}\selectfont\sffamily,
+  columns=fullflexible, keepspaces, upquote, breaklines, breakatwhitespace=true,
+  breakindent=0pt, extendedchars=true, literate={-}{{-}}1}
+
+% --- Encadrés -----------------------------------------------------------------------
+\tcbset{memo/.style={enhanced, boxrule=0.4pt, arc=1pt, colframe=black!40,
+    colback=black!3, colbacktitle=black!8, coltitle=black,
+    fonttitle=\scriptsize\bfseries, boxsep=0.6mm, left=4pt, right=4pt, top=1pt, bottom=1pt,
+    toptitle=0.5pt, bottomtitle=0.5pt, before skip=3pt, after skip=3pt}}
+\DeclareTCBListing{code}{ !O{Code} }{memo, listing only,
+  listing options={style=tex}, title={#1}}
+\DeclareTCBListing{codebib}{ !O{Code} }{memo, listing only,
+  listing options={style=bib}, title={#1}}
+\DeclareTCBListing{terminal}{ !O{Terminal} }{memo, listing only,
+  listing options={style=sh}, title={#1}}
+\DeclareTCBListing{essai}{ !O{0.56} }{memo, colback=white, listing side text,
+  lefthand ratio=#1, sidebyside gap=8pt, segmentation style={dashed, black!30},
+  listing options={style=tex}, fontlower=\rmfamily\small, title={Code \hfill Rendu}}
+\DeclareTCBListing{essaiV}{ !O{} }{memo, colback=white, listing and text,
+  segmentation style={dashed, black!30}, listing options={style=tex},
+  fontlower=\rmfamily\small, title={Code, puis rendu}, #1}
+\newtcolorbox{rendu}[1][Rendu]{memo, colback=white, fontupper=\rmfamily\small,
+  title={#1}}
+\DeclareTCBListing{prompt}{ !O{Prompt} }{memo, colback=white, listing only,
+  listing options={style=prompt}, title={#1}}
+% Piège : titre sur fond sombre ; dedans, \cas{situation} puis, une ligne
+% chacun, \msg, \effet, \cause, \remede
+\newtcolorbox{piege}[1][Piège]{memo, colback=white, colframe=black!80,
+  boxrule=0.6pt, colbacktitle=black!80, coltitle=white, title={#1},
+  fontupper=\footnotesize, top=3pt, bottom=3pt,
+  before upper={\raggedright\setlength{\parskip}{1pt}\let\cas\premiercas}}
+\newcommand{\premiercas}[1]{\noindent\textbf{#1}\par\let\cas\autrecas}
+\newcommand{\autrecas}[1]{\par\smallskip\noindent\textbf{#1}\par}
+\newcommand{\pligne}[2]{\par\noindent\hangindent=6em\hangafter=1
+  \makebox[6em][l]{\hspace*{1em}\textit{#1}}#2\par}
+\newcommand{\msg}[1]{\pligne{Message}{\texttt{#1}}}
+\newcommand{\effet}[1]{\pligne{Effet}{#1}}
+\newcommand{\cause}[1]{\pligne{Cause}{#1}}
+\newcommand{\remede}[1]{\pligne{Solution}{#1}}
+
+% --- Petites commandes --------------------------------------------------------------
+\newcommand{\cs}[1]{\texttt{\textbackslash#1}}
+\DeclareUrlCommand\fichier{\def\UrlFont{\ttfamily}}
+\newcommand{\voirfichier}[1]{{\scriptsize\textit{Fichier :} \fichier{#1}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1\linewidth}}
+% Lignes d'index et de bibliographie, dans les rendus
+\newcommand{\ia}[1]{\par\noindent\hangindent=2.5em\hangafter=1 #1}
+\newcommand{\ib}[1]{\par\noindent\hangindent=3.5em\hangafter=1\hspace*{1em}#1}
+\newcommand{\ic}[1]{\par\noindent\hangindent=4.5em\hangafter=1\hspace*{2em}#1}
+\newcommand{\iespace}{\par\smallskip}
+\newcommand{\bib}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
+% Table des matières et listes, dans les rendus
+\newcommand{\pointilles}{\leaders\hbox to 0.8em{\hss.\hss}\hfill}
+\newcommand{\tsec}[3]{\par\noindent\textbf{\makebox[2em][l]{#1}#2\hfill#3}\par}
+\newcommand{\tsub}[3]{\par\noindent\hspace*{2em}\makebox[2.4em][l]{#1}#2\pointilles#3\par}
+\newcommand{\tssub}[3]{\par\noindent\hspace*{4.4em}\makebox[3em][l]{#1}#2\pointilles#3\par}
+\newcommand{\tpar}[2]{\par\noindent\hspace*{7.4em}#1\pointilles#2\par}
+\newcommand{\tfig}[3]{\par\noindent\makebox[2em][l]{#1}#2\pointilles#3\par}

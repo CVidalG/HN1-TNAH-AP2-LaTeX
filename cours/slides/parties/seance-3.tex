@@ -1,0 +1,711 @@
+% =============================================================================
+%  Séance 3 · Approfondissement
+% =============================================================================
+\section{Séance 3 · Approfondissement}
+\planpartie
+
+% -----------------------------------------------------------------------------
+\subsection{Listes des figures et des tableaux}
+
+\begin{frame}[fragile]{Listes des figures et des tableaux}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.36\textwidth}
+\begin{code}[Fin du document]
+\clearpage
+\listoffigures
+\listoftables
+\end{code}
+\end{column}
+\begin{column}{0.6\textwidth}
+\begin{rendu}
+\footnotesize
+{\Large\bfseries Liste des figures}\par\smallskip
+\tfig{1}{Mon chameau}{4}
+\tfig{2}{Mon stemma codicum}{4}
+\medskip
+{\Large\bfseries Liste des tableaux}\par\smallskip
+\tfig{1}{Le titre de mon tableau}{6}
+\end{rendu}
+\end{column}
+\end{columns}
+\begin{code}[Préambule]
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\listfigurename}{Liste des figures}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\listtablename}{Liste des tableaux}  % sinon « List of Tables »
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Avec babel ; titre court}
+\begin{code}[Préambule, avec babel]
+\setlocalecaption{french}{listfigure}{Liste des figures}  % défaut : « Table des figures »
+\setlocalecaption{french}{table}{Tableau}                 % défaut : « Table »
+\end{code}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\begin{piege}
+\cas{\cs{renewcommand} des titres, avec babel}
+\effet{aucun : babel les écrase au \cs{begin\{document\}}}
+\remede{\cs{setlocalecaption}, après babel}
+\end{piege}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{code}[Titre court ; listes dans la table des matières]
+% le titre court va dans la liste
+\caption[Titre court]{Titre long de la figure}
+% préambule : listes dans la table des matières
+\usepackage[nottoc]{tocbibind}
+\end{code}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Mathématiques}
+
+\begin{frame}[fragile]{Mathématiques en ligne et en bloc}
+\begin{code}[Préambule]
+\usepackage{amsmath}
+\end{code}
+\begin{essai}[0.52]
+En ligne : $x^2$, $\omega$, \(n = 1250\).
+
+En bloc, sans numéro :
+\[ \text{TTR} = \frac{V}{N} \times 100 \]
+En bloc, numérotée :
+\begin{equation}
+  \text{TTR} = \frac{V}{N} \times 100
+  \label{eq:ttr}
+\end{equation}
+Voir l'équation~\eqref{eq:ttr}.
+\end{essai}
+\end{frame}
+
+\begin{frame}[fragile]{Symboles courants}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  \textbf{Code} & \textbf{Rendu} & \textbf{Code} & \textbf{Rendu} \\
+  \midrule
+  \verb|x^{2}|, \verb|x_{i}| & $x^{2}$, $x_{i}$ & \verb|\alpha \beta \omega| & $\alpha\ \beta\ \omega$ \\
+  \midrule
+  \verb|\frac{a}{b}| & $\frac{a}{b}$ & \verb|\times \leq \neq| & $\times\ \leq\ \neq$ \\
+  \midrule
+  \verb|\sqrt{n}| & $\sqrt{n}$ & \verb|\text{TTR}| & $\text{TTR}$ \\
+  \midrule
+  \verb|\sum_{k=1}^{n} k| & $\sum_{k=1}^{n} k$ & \verb|\left( \frac{a}{b} \right)| & $\left(\frac{a}{b}\right)$ \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Une formule avec cas}
+\begin{essaiV}
+\begin{equation*}
+  \text{TTR} = \frac{V}{N} \times 100
+  \qquad \text{avec} \quad
+  \begin{cases}
+    V : \text{nombre de mots différents (types)} \\
+    N : \text{nombre total de mots (occurrences)}
+  \end{cases}
+\end{equation*}
+\end{essaiV}
+\end{frame}
+
+\begin{frame}[fragile]{Plusieurs lignes alignées}
+\begin{essai}[0.55]
+\begin{align}
+  \sum_{k=1}^{n} k &= 1 + 2 + \dots + n \\
+                   &= \frac{n(n+1)}{2}
+\end{align}
+\end{essai}
+\begin{piege}[Pièges]
+\cas{Ligne vide dans une formule en bloc}
+\msg{Missing \$ inserted}
+\remede{supprimer la ligne vide}
+\cas{Mot sans \cs{text} dans une formule}
+\effet{italique, lettre à lettre : $TTR$ au lieu de TTR}
+\remede{\cs{text\{TTR\}}}
+\end{piege}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Schémas avec TikZ}
+
+\begin{frame}[fragile]{TikZ : les bases}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.36\textwidth}
+\begin{code}[Préambule]
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\end{code}
+\end{column}
+\begin{column}{0.6\textwidth}
+\begin{code}[Arbre des Atrides (bibliothèque positioning)]
+\node (clyt) [right=1.5cm of agam] {Clytemnestre};
+\draw (agam) -- (clyt);
+\end{code}
+\end{column}
+\end{columns}
+\begin{essai}[0.66]
+\begin{tikzpicture}            % unité : le cm
+  \draw (0,0) -- (3,1);        % trace
+  \fill (3,1) circle (2pt);    % remplit
+  \node at (1.5,-0.4) {texte}; % place un texte
+\end{tikzpicture}              % chaque instruction finit par ;
+\end{essai}
+\end{frame}
+
+\begin{frame}[fragile]{Un stemma codicum}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\begin{code}[Corps]
+\begin{tikzpicture}[
+  every node/.style={font=\large},
+  perdu/.style={font=\large\itshape},
+  level 1/.style={sibling distance=5cm},
+  level 2/.style={sibling distance=2.5cm}
+]
+\node (omega) [perdu] {$\omega$}
+  child { node (alpha) [perdu] {$\alpha$}
+    child { node (A) {$A$} }
+    child { node (B) {$B$} } }
+  child { node (beta) [perdu] {$\beta$}
+    child { node (C) {$C$} }
+    child { node (D) {$D$} } };
+\end{tikzpicture}
+\end{code}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{rendu}[Rendu, réduit]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\large},
+  perdu/.style={font=\large\itshape},
+  level 1/.style={sibling distance=5cm},
+  level 2/.style={sibling distance=2.5cm}
+]
+\node (omega) [perdu] {$\omega$}
+  child { node (alpha) [perdu] {$\alpha$}
+    child { node (A) {$A$} }
+    child { node (B) {$B$} } }
+  child { node (beta) [perdu] {$\beta$}
+    child { node (C) {$C$} }
+    child { node (D) {$D$} } };
+\end{tikzpicture}}
+\end{rendu}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Une frise chronologique}
+\begin{essaiV}
+\begin{tikzpicture}
+  \draw[thick, ->] (0,0) -- (10,0);
+  \foreach \x/\annee/\evt in {0.5/1789/Révolution, 3/1804/Empire,
+                              5.5/1815/Restauration, 8/1848/IIe République}{
+    \draw (\x,0.15) -- (\x,-0.15);
+    \node[above] at (\x,0.2) {\annee};
+    \node[below, text width=2cm, align=center] at (\x,-0.2) {\evt};
+  }
+\end{tikzpicture}
+\end{essaiV}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Le format BibTeX}
+
+\begin{frame}[fragile]{Le format BibTeX}
+\begin{codebib}[Une entrée]
+@article{martin2018,                          % @type{clé,
+  author       = {Martin, Claire},            % Nom, Prénom ; plusieurs : « and »
+  title        = {La reconnaissance d'écriture manuscrite},
+  journaltitle = {Revue d'humanités numériques},
+  volume       = {12},
+  pages        = {45--67},
+  year         = {2018},                      % champs séparés par des virgules
+  keywords     = {numerique,comput}           % pour la bibliographie thématique
+}
+\end{codebib}
+\begin{codebib}[Autres cas]
+author  = {{École nationale des chartes}},  % auteur collectif : doubles accolades
+journal = {Revue d'humanités numériques},   % noms BibTeX, acceptés aussi :
+address = {Paris},                          % journal, address, school
+\end{codebib}
+\small La clé s'écrit sans accent ni espace.
+\end{frame}
+
+\begin{frame}{Types d'entrées}
+\footnotesize
+\begin{tabular}{@{}P{0.2}P{0.28}P{0.45}@{}}
+  \toprule
+  \textbf{Type} & \textbf{Pour} & \textbf{Champs principaux} \\
+  \midrule
+  \texttt{@book} & monographie & author, title, location, publisher, year \\
+  \midrule
+  \texttt{@collection} & ouvrage collectif & editor, title, location, publisher, year \\
+  \midrule
+  \texttt{@incollection} & chapitre d'ouvrage collectif & author, title, booktitle, editor, location, year, pages \\
+  \midrule
+  \texttt{@article} & article de revue & author, title, journaltitle, volume, year, pages \\
+  \midrule
+  \texttt{@inproceedings} & communication (actes) & author, title, booktitle, editor, year, pages \\
+  \midrule
+  \texttt{@thesis} & thèse, mémoire & author, title, type, institution, location, year \\
+  \midrule
+  \texttt{@online} & page web & author, title, url, urldate \\
+  \midrule
+  \texttt{@report}, \texttt{@manual} & rapport, documentation & author, title, institution \\
+  \midrule
+  \texttt{@misc} & le reste (jeu de données…) & author, title, publisher, year, doi \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{biblatex-enc : rendu par type}
+\begin{rendu}
+\footnotesize
+\bib{\texttt{@book} \enspace \textsc{Dupont} (Jean), \textit{Manuscrits et numérique}, Paris, 2020.}
+\bib{\texttt{@collection} \enspace \textit{Royauté et subsistances au Moyen Âge}, dir. Étienne Roux,
+Toulouse, 1999.}
+\bib{\texttt{@incollection} \enspace \textsc{Garnier} (Claire), \enquote{Le roi nourricier dans l'historiographie
+latine}, dans \textit{Royauté et subsistances au Moyen Âge}, dir. Étienne Roux, Toulouse,
+1999, p. 95-118.}
+\bib{\texttt{@article} \enspace \textsc{Martin} (Claire), \enquote{La reconnaissance d'écriture manuscrite},
+\textit{Revue d'humanités numériques}, 12 (2018), p. 45-67.}
+\bib{\texttt{@inproceedings} \enspace \textsc{Gabay} (Simon) et \textsc{Clérice} (Thibault), \enquote{The birth of French
+orthography}, dans \textit{Proceedings of the Computational Humanities Research Conference},
+dir. Wouter Haverals, Marijn Koolen et Laure Thompson, 2024 (CEUR Workshop Proceedings),
+t. 3834, p. 246-264.}
+\bib{\texttt{@thesis} \enspace \textsc{Petit} (Louise), \textit{Le cartulaire de Saint-Martin}, mémoire de
+master, Paris, École nationale des chartes, 2021.}
+\bib{\texttt{@online} \enspace \textsc{Overleaf}, \textit{Learn \LaTeX{} in 30 minutes}, \textsc{url} :
+\texttt{https://www.overleaf.com/learn/…} (visité le 11/12/2026).}
+\end{rendu}
+\end{frame}
+
+\begin{frame}{BibTeX : pièges}
+\begin{piege}[Pièges]
+\cas{Virgule manquante entre deux champs}
+\msg{syntax error}
+\effet{Biber s'arrête : toute la bibliographie disparaît}
+\cas{\texttt{\&} dans un titre}
+\msg{Misplaced alignment tab character \&}
+\remede{\texttt{\textbackslash\&}, y compris dans le \texttt{.bib}}
+\end{piege}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Bibliographie thématique}
+
+\begin{frame}[fragile]{Bibliographie thématique}
+\begin{codebib}[bibliography.bib]
+@book{dupont2020,
+  ...
+  keywords  = {numerique,comput}
+}
+\end{codebib}
+\begin{code}[Fin du document]
+% Niveau 1 : Ouvrages computationnels
+\section{Ouvrages computationnels}
+\subsection{Monographies}
+\printbibliography[keyword=comput, type=book, heading=none]
+\subsection{Articles}
+\printbibliography[keyword=comput, type=article, heading=none]
+% Niveau 1 : Ouvrages en histoire du numérique
+\section{Ouvrages en histoire du numérique}
+\printbibliography[keyword=numerique, heading=none]
+\end{code}
+\end{frame}
+
+\begin{frame}{Bibliographie thématique : rendu}
+\begin{rendu}
+\footnotesize
+{\Large\bfseries V\hspace{1em}Ouvrages computationnels}\par\smallskip
+{\large\bfseries V.1\hspace{1em}Monographies}\par\smallskip
+\bib{\textsc{Dupont} (Jean), \textit{Manuscrits et numérique}, Paris, 2020.}
+\bib{\textsc{Durand} (Paul), \textit{Le comput au Moyen Âge}, Lyon, 2015.}
+\smallskip
+{\large\bfseries V.2\hspace{1em}Articles}\par\smallskip
+\bib{\textsc{Martin} (Claire), \enquote{La reconnaissance d'écriture manuscrite},
+\textit{Revue d'humanités numériques}, 12 (2018), p. 45-67.}
+\medskip
+{\Large\bfseries VI\hspace{1em}Ouvrages en histoire du numérique}\par\smallskip
+\bib{\textsc{Dupont} (Jean), \textit{Manuscrits et numérique}, Paris, 2020.}
+\bib{\textsc{Martin} (Claire), \enquote{La reconnaissance d'écriture manuscrite},
+\textit{Revue d'humanités numériques}, 12 (2018), p. 45-67.}
+\end{rendu}
+\end{frame}
+
+\begin{frame}[fragile]{Options de filtrage ; titre par défaut}
+\scriptsize
+\begin{tabular}{@{}P{0.4}P{0.56}@{}}
+  \toprule
+  \textbf{Option} & \textbf{Effet} \\
+  \midrule
+  \texttt{keyword=}, \texttt{notkeyword=} & avec, sans ce mot-clé du \texttt{.bib} \\
+  \midrule
+  \texttt{type=}, \texttt{nottype=} & avec, sans ce type d'entrée \\
+  \midrule
+  \texttt{category=} & catégorie déclarée dans le \texttt{.tex} \\
+  \midrule
+  \texttt{title=\{…\}} & titre \\
+  \midrule
+  \texttt{heading=none} & sans titre \\
+  \midrule
+  \texttt{heading=bibintoc} & titre dans la table des matières \\
+  \midrule
+  \texttt{heading=subbibliography} & titre de niveau inférieur \\
+  \bottomrule
+\end{tabular}
+\begin{code}[Titre par défaut]
+\DefineBibliographyStrings{french}{
+  references   = {Bibliographie}, % article
+  bibliography = {Bibliographie}, % report, book
+}
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Catégories, sans toucher au .bib}
+\begin{code}[Catégories]
+% Préambule
+\DeclareBibliographyCategory{sources}
+\addtocategory{sources}{durand2015}
+% Fin du document
+\printbibheading[heading=bibintoc, title={Bibliographie}]
+\printbibliography[category=sources,    heading=subbibliography, title={Sources}]
+\printbibliography[notcategory=sources, heading=subbibliography, title={Travaux}]
+\end{code}
+\begin{piege}
+\cas{Bibliographie découpée par type (monographies, articles)}
+\effet{non conforme aux normes des mémoires de l'École}
+\remede{découper par thème ou par nature : sources ; logiciels et modèles ; travaux}
+\end{piege}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Index : les bases}
+
+\begin{frame}[fragile]{Index : déclarer et indexer}
+\begin{code}[Préambule, avant hyperref]
+\usepackage{imakeidx}
+\makeindex[columns=1]
+\makeindex[name=animaux, title=Index Zootopiques, columns=1]
+\makeindex[name=humain, title=Index des noms]
+\makeindex[name=lieux, title=Index des toponymes]
+\end{code}
+\begin{code}[Corps]
+Ut eu laoreet diam\index{mammifère!chameau}.
+quis dictum neque augue cursus turpis\index{mammifère!dromadaire!dromadaire à trois bosses}.
+Vestibulum et cursus\index[animaux]{mammifère!chameau} sem.
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Index : imprimer}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.4\textwidth}
+\begin{code}[Fin du document]
+\printindex
+\printindex[animaux]
+\end{code}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{rendu}
+\ia{mammifère}
+\ib{chameau, 2, 3}
+\ib{dromadaire}
+\ic{dromadaire à trois bosses, 3}
+\end{rendu}
+\end{column}
+\end{columns}
+\medskip
+\small Overleaf lance makeindex seul ; en local, imakeidx aussi (sinon
+\texttt{makeindex animaux.idx}).
+\end{frame}
+
+\begin{frame}[fragile]{Syntaxe de \texttt{\textbackslash index}}
+\footnotesize
+\begin{tabular}{@{}P{0.52}P{0.44}@{}}
+  \toprule
+  \textbf{Dans le texte} & \textbf{Dans l'index} \\
+  \midrule
+  \verb|\index{mammifère!chameau}| & sous-entrée (trois niveaux au plus) \\
+  \midrule
+  \verb|\index{Eglise@Église}| & clé de tri @ forme affichée \\
+  \midrule
+  \verb|\index{dromadaire|\verb+|+\verb|see{chameau}}| & dromadaire, \emph{voir} chameau \\
+  \midrule
+  \verb|\index{chameau|\verb+|+\verb|seealso{dromadaire}}| & \emph{voir aussi} \\
+  \midrule
+  \verb|\index{chameau|\verb+|+\verb|textbf}| & page en gras \\
+  \midrule
+  \verb|\index{comput|\verb+|+\verb|(}| … \verb|\index{comput|\verb+|+\verb|)}| & plage : 3--7 \\
+  \midrule
+  \verb|\index[animaux]{chameau}| & dans l'index \enquote{animaux} \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Une commande par index ; tri avec xindy}
+\begin{code}[Une commande par index]
+\newcommand{\animal}[1]{#1\index[animaux]{#1}}   % préambule
+un \animal{chameau}                              % affiche « chameau » et l'indexe
+\end{code}
+\begin{code}[Variante : tri français automatique avec xindy]
+\makeindex[name=noms, title=Index des noms, program=texindy, options=-L french -C utf8]
+\end{code}
+\small xindy range les accents sans clé, mais ignore les traits d'union (Vidale avant
+Vidal-Gorène) ; en local, compiler avec \texttt{-shell-escape}.
+\end{frame}
+
+\begin{frame}{Index : pièges}
+\begin{piege}[Pièges]
+\cas{Index déclaré, jamais imprimé}
+\effet{rien ne sort}
+\remede{\cs{printindex[nom]}}
+\cas{Index non déclaré}
+\msg{Undefined index file}
+\remede{\cs{makeindex[name=nom]}}
+\cas{Mots accentués}
+\effet{rangés après le z}
+\remede{clé de tri : \cs{index\{Eglise@Église\}}}
+\end{piege}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Index des noms de personnes}
+
+\begin{frame}[fragile]{Index des noms de personnes}
+\small
+\begin{itemize}
+  \item \enquote{Nom, Prénom}, trié sur le nom puis le prénom : Vidal ;
+    Vidal-Gorène ; Vidale.
+  \item Particule rejetée (Gaulle, Charles de), article gardé (La Fontaine, Jean de).
+  \item Homonymes : précision entre parenthèses. Accents : clé de tri sans accent.
+\end{itemize}
+\begin{code}[Préambule]
+\makeindex[name=noms, title=Index des noms de personnes, columns=2]
+% \personne[clé de tri]{Prénom}{Nom}  : « Prénom Nom » dans le texte
+% \personne*[clé de tri]{Prénom}{Nom} : « Nom » seul
+\NewDocumentCommand{\personne}{s O{#4, #3} m m}{%
+  \IfBooleanTF{#1}{#4}{#3~#4}%
+  \index[noms]{#2@#4, #3}}
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Index des noms : exemple}
+\begin{code}[Corps]
+\personne{Chahan}{Vidal-Gorène} et \personne{Anne}{Vidal-Gorène} ;
+\personne{Pierre}{Vidal} ; \personne{Marc}{Vidale}.
+\personne[Eluard, Paul]{Paul}{Éluard}, \personne{Umberto}{Eco}, \personne{Annie}{Ernaux}.
+\personne[Gaulle, Charles de]{Charles de}{Gaulle} ; \personne{Jean de}{La Fontaine}.
+Jean Dupont\index[noms]{Dupont, Jean (1850-1920)} ;
+Jean Dupont\index[noms]{Dupont, Jean (né en 1962)}.
+\index[noms]{Gorène|see{Vidal-Gorène}}
+\end{code}
+\begin{rendu}
+\footnotesize
+\begin{multicols}{2}
+\ia{Dupont, Jean (1850-1920), 1}
+\ia{Dupont, Jean (né en 1962), 1}
+\iespace
+\ia{Eco, Umberto, 1}
+\ia{Éluard, Paul, 1}
+\ia{Ernaux, Annie, 1}
+\iespace
+\ia{Gaulle, Charles de, 1}
+\ia{Gorène, \emph{voir} Vidal-Gorène}
+\iespace
+\ia{La Fontaine, Jean de, 1}
+\iespace
+\ia{Vidal, Pierre, 1}
+\ia{Vidal-Gorène, Anne, 1}
+\ia{Vidal-Gorène, Chahan, 1, 2}
+\ia{Vidale, Marc, 1}
+\end{multicols}
+\end{rendu}
+\end{frame}
+
+\begin{frame}[fragile]{Index des noms : variantes}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{code}[Nom en entrée, prénoms en sous-entrées]
+\index[noms]{Vidal-Gorène!Anne}
+\index[noms]{Vidal-Gorène!Chahan}
+\end{code}
+\begin{rendu}
+\ia{Vidal-Gorène}
+\ib{Anne, 1}
+\ib{Chahan, 1, 2}
+\end{rendu}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{code}[« Nom (Prénom) », dans la définition de \cs{personne}]
+\index[noms]{#2@#4 (#3)}
+\end{code}
+\end{column}
+\end{columns}
+\vfill
+\voirfichier{cours/exemples/index-noms.tex}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Index de chartes médiévales}
+
+\begin{frame}[fragile]{Chartes : actes cités, par dépôt, fonds et cote}
+\begin{code}[Corps : clé sans accent, numéros complétés par des zéros]
+Archives nationales, L~845, no~12%
+\index[cotes]{Archives nationales!L 0845@L 845!n012@\numacte{12}}
+ms. latin 5415%
+\index[cotes]{Bibliotheque nationale de France@Bibliothèque nationale de France!latin 05415@ms. latin 5415}
+\end{code}
+\begin{rendu}
+\footnotesize
+\begin{multicols}{2}
+\ia{Archives départementales d'Eure-et-Loir}
+\ib{H 987, 1}
+\ia{Archives nationales}
+\ib{L 845}
+\ic{n\textsuperscript{o} 2, 1}
+\ic{n\textsuperscript{o} 12, 1}
+\ic{n\textsuperscript{o} 105, 1}
+\columnbreak
+\ia{Bibliothèque nationale de France}
+\ib{ms. latin 5415, 1}
+\ib{ms. latin 17048, 1}
+\end{multicols}
+\end{rendu}
+\small Sans les zéros, n\textsuperscript{o} 105 passerait avant n\textsuperscript{o} 12.
+\end{frame}
+
+\begin{frame}[fragile]{Chartes : table chronologique des actes}
+\begin{code}[Préambule : chaque acte entre dans la table, triée sur la date ISO]
+\makeindex[name=chrono, title=Table chronologique des actes, columns=1]
+\newcounter{acte}
+\newcommand{\numacte}[1]{n\textsuperscript{o}~#1}
+% \acte{date ISO}{date en clair}{analyse}
+\newcommand{\acte}[3]{%
+  \refstepcounter{acte}%
+  \subsection*{\theacte. --- #2}%
+  \noindent\textit{#3.}\par\medskip
+  \indexacte[chrono]{#1@#2. #3|numacte}}
+\end{code}
+\begin{code}[Corps : les actes dans l'ordre du cartulaire]
+\acte{1187-03-12}{1187, 12 mars}{Philippe Auguste, roi de France, confirme les biens de l'abbaye Saint-Martin}
+\acte{1150-00-00}{[Vers 1150]}{Hugues, seigneur de Montigny, donne à l'abbaye une vigne sise à Chartres}
+\end{code}
+\end{frame}
+
+\begin{frame}{Chartes : table chronologique, rendu}
+\begin{rendu}
+\footnotesize
+\ia{[Vers 1150]. Hugues, seigneur de Montigny, donne à l'abbaye une vigne sise à Chartres, n\textsuperscript{o} 2}
+\ia{1187, 12 mars. Philippe Auguste, roi de France, confirme les biens de l'abbaye Saint-Martin, n\textsuperscript{o} 1}
+\ia{1187, 2 novembre. Hugues, seigneur de Montigny, renonce à ses droits sur le moulin de l'abbaye, n\textsuperscript{o} 4}
+\ia{1255, 24 juin. Jean, sire de Joinville, atteste une vente faite à l'abbaye, n\textsuperscript{o} 5}
+\ia{1302, 10 avril. Philippe le Bel, roi de France, prend l'abbaye sous sa protection, n\textsuperscript{o} 3}
+\end{rendu}
+\small Acte non daté : \texttt{00} pour le mois et le jour.
+\end{frame}
+
+\begin{frame}[fragile]{Chartes : renvoi au numéro d'acte, pas à la page}
+\begin{code}[Préambule : \cs{indexacte} écrit le numéro de l'acte dans le fichier .idx]
+\makeindex[name=nominum, title=Index des noms de personnes et de lieux, columns=2]
+\makeatletter
+\newcommand{\indexacte}[2][nominum]{%
+  \immediate\write\csname #1@idxfile\endcsname
+    {\string\indexentry{\unexpanded{#2}}{\theacte}}}
+\makeatother
+\end{code}
+\begin{code}[Corps]
+Philippus\indexacte{Philippe 02@Philippe II Auguste, roi de France}, Dei gratia
+Francorum rex, ecclesie Sancti Martini\indexacte{Saint-Martin (abbaye)} ...
+Actum Parisius\indexacte{Paris}.
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Chartes : index renvoyant aux actes}
+\begin{rendu}
+\footnotesize
+\begin{multicols}{2}
+\ia{Chartres (Eure-et-Loir), 2}
+\ia{Guillaume, abbé de Saint-Martin, 4}
+\ia{Hugues, seigneur de Montigny, 2, 4}
+\ia{Jean, sire de Joinville, 5}
+\ia{Joinville (Haute-Marne), 5}
+\ia{Joinville, sire de, \emph{voir} Jean}
+\ia{Montigny (Eure-et-Loir), 2, 4}
+\ia{Paris, 1}
+\ia{Philippe II Auguste, roi de France, 1}
+\ia{Philippe IV le Bel, roi de France, 3}
+\ia{Philippe, prieur de Saint-Martin, 3}
+\ia{Saint-Martin (abbaye), 1--5}
+\end{multicols}
+\end{rendu}
+\begin{code}[Sans plage : 1, 2, 3, 4, 5 au lieu de 1--5]
+\makeindex[name=nominum, title=Index des noms de personnes et de lieux, columns=2, options=-r]
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Chartes : personnes médiévales au prénom}
+\small
+\begin{itemize}
+  \item Au prénom, puis la qualité : \enquote{Jean, sire de Joinville}.
+  \item Souverains : clé de tri numérotée, Philippe~II avant Philippe~IV.
+  \item Lieux : identification moderne entre parenthèses.
+\end{itemize}
+\begin{code}[Corps]
+\indexacte{Jean, sire de Joinville}
+\indexacte{Joinville, sire de|see{Jean}}                    % renvoi
+\indexacte{Philippe 02@Philippe II Auguste, roi de France}  % clé numérotée
+\indexacte{Philippe 04@Philippe IV le Bel, roi de France}
+\indexacte{Montigny (Eure-et-Loir)}
+\end{code}
+\vfill
+\voirfichier{cours/exemples/index-chartes.tex}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Le template de l'École}
+
+\begin{frame}[fragile]{Le template des mémoires et thèses de l'École}
+\small
+\fichier{template-memoire-ENC/template.tex} : classe book, 12~points,
+recto-verso, marges 2,5~cm, interligne 1,5, biblatex-enc.
+\begin{code}[Structure]
+\frontmatter     % résumé, remerciements, bibliographie, introduction
+\mainmatter      % \part, \chapter, conclusion
+\input{chapitres/chapitre1}   % un fichier par chapitre, sans préambule
+\appendix        % annexes A, B...
+\backmatter      % index, glossaire, listes, table des matières
+\end{code}
+\vfill
+{\scriptsize Normes : \fichier{template-memoire-ENC/2020_Normes_et_conseils_memoires.pdf}\par}
+\end{frame}
+
+\begin{frame}[fragile]{Le template de l'École : recommandations}
+\small
+\begin{enumerate}
+  \item Compiler en XeLaTeX : pdfLaTeX échoue (fontspec) ; LuaLaTeX fonctionne
+    sans xunicode.
+  \item Langues : polyglossia seulement, pas babel en plus.
+  \item Édition critique : reledmac et reledpar, pas eledmac et eledpar.
+  \item Bibliographie découpée par thème ; corriger l'année \enquote{20245} du résumé.
+\end{enumerate}
+\begin{code}[XeLaTeX en local : la police par ses fichiers]
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+  ItalicFont=*-italic, BoldFont=*-bold, BoldItalicFont=*-bolditalic]
+\end{code}
+\end{frame}
+
+\begin{frame}[fragile]{Le template de l'École : préambule}
+\begin{code}[Préambule du template : lignes à modifier]
+% \usepackage{xunicode}             % à supprimer pour LuaLaTeX
+\setmainfont{TeX Gyre Termes}       % Times ou équivalent (défaut : Latin Modern)
+\setotherlanguage{latin}            % puis \textlatin{...} dans le texte
+\addbibresource{bibliographie.bib}  % vide dans le template
+\usepackage{imakeidx}               % à décommenter ; pas multind ni index
+\makeindex
+% \usepackage[xetex]{hyperref}      % conseil à ignorer : erreur en LuaLaTeX
+\end{code}
+\end{frame}

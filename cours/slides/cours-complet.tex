@@ -1,0 +1,33 @@
+% =============================================================================
+%  Cours complet : mise en place, séances 1 à 3, aparté IA, annexes
+%  Compilation : LuaLaTeX, deux fois (plan et bandeau).
+% =============================================================================
+\documentclass[aspectratio=169,11pt,usepdftitle=false]{beamer}
+\input{preambule}
+\hypersetup{pdftitle={LaTeX pour les humanités · Cours commun HN1 – TNAH – AP2}, pdfauthor={Chahan Vidal-Gorène}}
+\begin{document}
+
+\pagedetitre{\texttt{\textbackslash}}{}{Cours commun HN1 – TNAH – AP2}{LaTeX pour les humanités}
+\begin{frame}{Plan du cours}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\separateur{0}{Mise en place}{Éditeurs et compilateurs}
+\input{parties/mise-en-place}
+
+\separateur{1}{Séance 1}{Premier document}
+\input{parties/seance-1}
+
+\separateur{2}{Séance 2}{Objets et références}
+\input{parties/seance-2}
+
+\separateur{3}{Séance 3}{Approfondissement}
+\input{parties/seance-3}
+
+\separateur{IA}{Aparté}{Faire écrire du LaTeX par une IA}
+\input{parties/aparte-ia}
+
+\separateur{A}{Annexes}{Erreurs fréquentes, aide-mémoire}
+\input{parties/annexes}
+
+\end{document}

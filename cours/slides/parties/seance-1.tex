@@ -1,0 +1,351 @@
+% =============================================================================
+%  Séance 1 · Premier document
+% =============================================================================
+\section{Séance 1 · Premier document}
+\planpartie
+
+% -----------------------------------------------------------------------------
+\subsection{Le document minimal}
+
+\begin{frame}[fragile]{Le document minimal}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\begin{code}[Document minimal]
+\documentclass{article}
+\begin{document}
+Bonjour.
+Un retour à la ligne simple ne change rien.
+
+Une ligne vide commence un nouveau paragraphe.
+% Une ligne qui commence par % est un commentaire.
+\end{document}
+\end{code}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{rendu}
+\hspace*{1.5em}Bonjour. Un retour à la ligne simple ne change rien.\par
+\hspace*{1.5em}Une ligne vide commence un nouveau paragraphe.
+\end{rendu}
+\end{column}
+\end{columns}
+\medskip
+\small Seul le contenu de l'environnement \texttt{document} est imprimé.
+\end{frame}
+
+\begin{frame}[fragile]{Commande et environnement}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{code}[Syntaxe]
+\nom{argument}          % commande
+\nom[option]{argument}  % option facultative
+\begin{nom}             % environnement
+  ...
+\end{nom}
+\end{code}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{code}[Exemples]
+\textbf{gras}
+\documentclass[12pt]{article}
+\begin{itemize}
+  \item un élément
+\end{itemize}
+\end{code}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Le préambule}
+
+\begin{frame}[fragile]{Le préambule}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.6\textwidth}
+\begin{code}[Préambule]
+\documentclass{article}
+\usepackage[T1]{fontenc}   % pdfLaTeX : lettres accentuées
+\usepackage[french]{babel} % typographie française
+\usepackage{graphicx}      % images
+\usepackage{hyperref}      % liens : toujours en dernier
+\title{Test cours AP-HN-TNAH}
+\author{Chahan Vidal-Gorène}
+\date{\today}
+\end{code}
+\begin{code}[Corps]
+\begin{document}
+\maketitle
+\tableofcontents
+\end{code}
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{rendu}
+\centering
+\vspace*{2mm}
+{\LARGE Test cours AP-HN-TNAH}\par\medskip
+{\large Chahan Vidal-Gorène}\par\smallskip
+{\large 20 décembre 2026}\par\bigskip
+\raggedright{\Large\bfseries Table des matières}\par\vspace*{3mm}
+\end{rendu}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{babel et hyperref}
+\small
+\begin{itemize}
+  \item babel : espaces avant \texttt{; : ! ?}, guillemets, césure, titres
+    (\enquote{Table des matières}) et date en français.
+  \item hyperref en dernier ; biblatex et imakeidx, ajoutés plus tard, avant lui.
+\end{itemize}
+\vspace{4mm}
+\begin{piege}
+\cas{babel en français sans fontenc, en pdfLaTeX}
+\msg{OT1 encoding should not be used for French}
+\effet{guillemets mal formés}
+\remede{\cs{usepackage[T1]\{fontenc\}}}
+\end{piege}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{article, report, book}
+
+\begin{frame}[fragile]{article, report, book}
+\footnotesize
+\begin{tabular}{@{}P{0.42}ccc@{}}
+  \toprule
+  & \textbf{article} & \textbf{report} & \textbf{book} \\
+  \midrule
+  \cs{chapter} & non & oui & oui \\
+  \midrule
+  Titre et table des matières sur leur page & non & oui & oui \\
+  \midrule
+  Recto-verso par défaut & non & non & oui \\
+  \midrule
+  \cs{frontmatter}, \cs{mainmatter}, \cs{backmatter} & non & non & oui \\
+  \midrule
+  Pour & article & rapport & mémoire, thèse \\
+  \bottomrule
+\end{tabular}
+
+\medskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\begin{code}[Options de classe]
+\documentclass[12pt, a4paper, twoside]{book}
+\end{code}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{piege}
+\cas{Passer d'article à book sans \cs{chapter}}
+\effet{sections numérotées 0.1, 0.2…}
+\remede{ajouter des \cs{chapter}}
+\end{piege}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Sections et table des matières}
+
+\begin{frame}[fragile]{Sections}
+\begin{code}[Corps]
+\section{Introduction}
+\subsection{Ma sous partie}
+\subsubsection{une sous sous section}
+\paragraph{titre de mon paragraphe} Ici je rédige quelque chose associé à ce paragraphe.
+\subparagraph{titre de mon sous-paragraphe} Ici je rédige quelque chose associé à ce paragraphe.
+\end{code}
+\begin{rendu}
+{\Large\bfseries 1\hspace{1em}Introduction}\par\smallskip
+{\large\bfseries 1.1\hspace{1em}Ma sous partie}\par\smallskip
+{\bfseries 1.1.1\hspace{1em}une sous sous section}\par\smallskip
+\textbf{titre de mon paragraphe}\hspace{1em}Ici je rédige quelque chose associé à ce paragraphe.\par\smallskip
+\hspace*{1.5em}\textbf{titre de mon sous-paragraphe}\hspace{1em}Ici je rédige quelque chose associé à ce paragraphe.
+\end{rendu}
+\end{frame}
+
+\begin{frame}[fragile]{Niveaux de titre et numérotation}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\begin{code}[Niveaux de titre]
+\part{...}          % niveau -1
+\chapter{...}       % niveau 0 (report, book)
+\section{...}       % niveau 1
+\subsection{...}    % niveau 2
+\subsubsection{...} % niveau 3
+\paragraph{...}     % niveau 4
+\subparagraph{...}  % niveau 5
+\end{code}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{code}[Préambule]
+\renewcommand{\thesection}{\Roman{section}}
+% aussi \arabic, \roman, \alph, \Alph
+% table des matières jusqu'au niveau 4
+\setcounter{tocdepth}{4}
+% numérotation jusqu'au niveau 3
+\setcounter{secnumdepth}{3}
+\end{code}
+\begin{code}[Titre non numéroté, ajouté à la table des matières]
+\section*{Remerciements}
+\addcontentsline{toc}{section}{Remerciements}
+\end{code}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Table des matières}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.62\textwidth}
+\begin{rendu}[Rendu : numérotation romaine, profondeur 4]
+\footnotesize
+{\Large\bfseries Table des matières}\par\medskip
+\tsec{I}{Introduction}{1}
+\tsub{I.1}{Ma sous partie llzadz}{1}
+\tsub{I.2}{Ma sous partie llzadz}{2}
+\tsub{}{\dots}{}
+\tsub{I.8}{Ma sous partie efefefe}{2}
+\tssub{I.8.1}{une sous sous section}{2}
+\tpar{titre de mon paragraphe}{2}
+\smallskip
+\tsec{II}{Partie comput}{2}
+\smallskip
+\tsec{III}{Partie thematique}{3}
+\end{rendu}
+\end{column}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Mettre en forme le texte}
+
+\begin{frame}[fragile]{Mettre en forme le texte}
+\begin{essai}
+Un test \textbf{gras}, \textit{italique},
+\underline{souligné},
+\textsc{petites capitales},
+\texttt{chasse fixe}.
+
+\textit{Dans l'italique, \emph{l'emphase}
+repasse en romain.}
+
+\og Guillemets\fg{} ou \enquote{guillemets}.
+\end{essai}
+\small
+\begin{itemize}
+  \item \cs{emph} met en valeur, \cs{textit} met en italique.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Tailles et centrage}
+\begin{essai}
+{\Huge Nunc} {\Large fringilla}
+{\small magna} {\tiny et quam}.
+
+{\centering Une ligne centrée.\par}
+\end{essai}
+\begin{code}[Les dix tailles, de la plus petite à la plus grande]
+\tiny  \scriptsize  \footnotesize  \small  \normalsize
+\large  \Large  \LARGE  \huge  \Huge
+{\small texte}    % l'effet s'arrête à l'accolade fermante
+\end{code}
+\small
+\begin{itemize}
+  \item \cs{centering} dans un groupe ou un flottant ; \texttt{center} ajoute de
+    l'espace autour.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Citation longue}
+\begin{essai}
+Texte courant avant la citation.
+\begin{quote}
+  \small
+  Nulla facilisi. Etiam sodales metus
+  tristique consequat vulputate.
+\end{quote}
+Texte courant après.
+\end{essai}
+\small
+\begin{itemize}
+  \item \texttt{quote} : citation de plus de quatre lignes, sans guillemets (normes
+    de l'École).
+\end{itemize}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Listes}
+
+\begin{frame}[fragile]{Listes}
+\begin{essai}
+\begin{itemize}
+  \item mon premier item
+  \begin{itemize}
+    \item un sous item
+  \end{itemize}
+  \item encore un item
+\end{itemize}
+\begin{enumerate}
+  \item mon premier élément
+  \item mon second élément
+\end{enumerate}
+\begin{description}
+  \item[TEI] Text Encoding Initiative
+\end{description}
+\end{essai}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Caractères réservés}
+
+\begin{frame}[fragile]{Caractères réservés}
+\centering\footnotesize
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  \textbf{Caractère} & \textbf{Rôle} & \textbf{Pour imprimer le caractère} \\
+  \midrule
+  \verb|%| & commentaire & \verb|\%| \\
+  \midrule
+  \verb|&| & colonnes d'un tableau & \verb|\&| \\
+  \midrule
+  \verb|_| & indice, en mode mathématique & \verb|\_| \\
+  \midrule
+  \verb|^| & exposant, en mode mathématique & \verb|\textasciicircum{}| \\
+  \midrule
+  \verb|$| & mode mathématique & \verb|\$| \\
+  \midrule
+  \verb|#| & argument de commande & \verb|\#| \\
+  \midrule
+  \verb|{ }| & groupe & \verb|\{ \}| \\
+  \midrule
+  \verb|~| & espace insécable : \verb|p.~12| & \verb|\textasciitilde{}| \\
+  \midrule
+  \verb|\| & commande & \verb|\textbackslash| \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Caractères réservés : pièges}
+\begin{piege}[Pièges]
+\cas{\texttt{\%} non protégé}
+\effet{aucune erreur ; la fin de la ligne disparaît}
+\remede{\texttt{\textbackslash\%}}
+\cas{\texttt{\_} hors des maths}
+\msg{Missing \$ inserted}
+\remede{\texttt{\textbackslash\_}}
+\end{piege}
+\end{frame}
+
+\begin{frame}[fragile]{Exposant, indice, tirets, espace fine}
+\begin{essai}[0.6]
+XIX\textsuperscript{e} siècle  % texte en exposant
+
+H\textsubscript{2}O            % texte en indice
+
+1650--1700                     % tiret moyen
+
+Une incise --- ici.            % tiret long
+
+12\,000 manuscrits             % espace fine
+\end{essai}
+\end{frame}

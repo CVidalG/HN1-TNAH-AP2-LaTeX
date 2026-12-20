@@ -1,0 +1,217 @@
+\documentclass{article}
+% \usepackage[french]{babel}
+\usepackage{imakeidx}
+
+
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage[backend=biber, sorting=nyt, style=enc]{biblatex}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\addbibresource{bibliography.bib}
+\makeindex[columns=1]
+\makeindex[name=animaux, title=Index Zootopiques, columns=1]
+\makeindex[name=humain, title=Index des noms]
+\makeindex[name=lieux, title=Index des toponymes]
+
+
+\title{Test cours AP-HN-TNAH}
+\author{Chahan Vidal-Gorène}
+\date{December 2026}
+
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\listfigurename}{Liste des figures}
+
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\thesection}{\Roman{section}}
+
+\setcounter{tocdepth}{4}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+\subsection{Ma sous partie llzadz}
+
+Voici un exemple de contenu.
+
+\subsection{Ma sous partie llzadz}
+\subsection{Ma sous partie llzadz}
+\subsection{Ma sous partie llzadz}
+\subsection{Ma sous partie llzadz}
+\subsection{Ma sous partie llzadz}
+\subsection{Ma sous partie llzadz}
+\subsection{Ma sous partie efefefe}\label{sectionsurlesmachins}
+
+\subsubsection{une sous sous section}
+
+\paragraph{titre de mon paragraphe} Ici je rédige quelque chose associé à ce paragraphe.
+
+\subparagraph{titre de mon sous-paragraphe} Ici je rédige quelque chose associé à ce paragraphe.
+
+Un test \textbf{gras}
+
+Un test \textit{italique}
+
+Un test \underline{souligné}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur at tellus vel diam interdum tempus sit amet nec orci. Ut eu laoreet diam\index{mammifère!chameau}. Nulla nec vehicula dolor, eget bibendum libero. Sed porta est eget erat mollis, non consectetur arcu lobortis. Quisque semper placerat eros nec sagittis. Suspendisse porttitor sagittis ante vitae posuere. Aenean volutpat justo at magna elementum, non facilisis nisi dictum. Cras ut risus sit amet ante elementum tristique in nec enim. Praesent lacinia ex a diam gravida interdum. Duis a elit a nisl cursus ultrices. Sed et arcu sodales, feugiat mauris dignissim, suscipit sapien. Maecenas cursus viverra lacus (voir section \ref{sectionsurlesmachins}).
+
+\section{Partie comput}
+
+ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam lacus nunc, vulputate id porttitor vel, ullamcorper at eros. Proin justo neque, commodo finibus mauris quis, vestibulum elementum magna. Duis pulvinar purus est, sit amet molestie ex varius a. {\Huge Nunc fringilla magna et quam mattis, vel sagittis dolor faucibus.} Nulla facilisi. Suspendisse et elit velit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc mollis lectus egestas euismod vestibulum. Vivamus efficitur malesuada sapien, vel tempor nibh convallis a\footcite{dupont2020}.
+
+Donec a pharetra nibh, sit amet tincidunt leo. Vivamus maximus, tellus a volutpat aliquam, mi velit interdum justo, quis dictum neque augue cursus turpis\index{mammifère!dromadaire!dromadaire à trois bosses}. Aliquam ac lorem eu orci molestie tincidunt nec in ex. Nunc blandit auctor diam et pellentesque. Curabitur tristique mauris non ante semper ornare\footcite{dupont2020}. Mauris nisi velit, ultrices consectetur condimentum ut, molestie eu diam. Suspendisse arcu felis, posuere quis tellus at, bibendum ultrices tellus. Pellentesque lobortis odio sapien, at suscipit nunc egestas non\footcite{martin2018}. Quisque eleifend vulputate nibh, vitae vulputate turpis pulvinar ut\footcite{martin2018}. Proin pharetra congue elementum. Nunc sed odio dapibus\index{mammifère!chameau}, gravida nibh sit amet, interdum dolor. Quisque magna elit, maximus in ipsum vitae\footcite{martin2018}, convallis faucibus lectus. Cras vel dolor in sem aliquam commodo\footcite{martin2018}. Aliquam luctus vel enim id aliquet. Sed imperdiet ipsum non mattis congue. Vivamus semper sollicitudin dapibus.
+
+Suspendisse arcu metus, commodo et dolor et, tempor imperdiet ipsum. Vestibulum et cursus\index[animaux]{mammifère!chameau} sem, at convallis augue\footcite{durand2015}. Mauris eu massa at ligula pharetra mattis eu ut velit. Quisque hendrerit eu nunc at ullamcorper. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Duis iaculis condimentum porta. In aliquam, augue at blandit sodales, sapien est auctor turpis, vel mattis sapien mi vel sapien (voir tableau \ref{tab:placeholder}).
+
+Vivamus ut turpis tellus. Vivamus tellus ipsum, ultrices sit amet arcu eget, viverra porta velit. Donec nec urna euismod risus imperdiet convallis dignissim et libero. Sed accumsan libero at suscipit lacinia.
+
+\begin{figure}
+     \centering
+     \includegraphics[width=0.6\linewidth]{assets/chameau-tete.jpg}
+     \caption{Mon chameau}
+     \label{fig:placeholder}
+ \end{figure}
+
+Nam elementum magna at tortor suscipit, gravida vulputate nisi vulputate. Nunc sit amet hendrerit lorem. Pellentesque semper placerat nisl, sed sagittis ex. Sed vulputate, massa et iaculis hendrerit, risus turpis cursus sem, ut faucibus diam nulla in quam. Mauris gravida nulla et vehicula pretium. Morbi id nibh velit. 
+
+Nam ornare gravida eros viverra lobortis. Praesent nec pharetra orci, in scelerisque dui. Quisque nec venenatis ipsum. Nullam semper sit amet justo ac bibendum\footnote{ Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu. Pellentesque pharetra elit id magna iaculis finibus. Aliquam ante purus, volutpat eu suscipit at, finibus in diam. Cras nulla metus, ornare sit amet augue sit amet, luctus lacinia massa. Maecenas sit amet velit urna. Nam sollicitudin consectetur dui, et pulvinar ipsum vehicula non.}. 
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\large},
+  perdu/.style={font=\large\itshape},
+  niveau/.style={level distance=2cm},
+  level 1/.style={sibling distance=5cm},
+  level 2/.style={sibling distance=2.5cm}
+]
+\node (omega) [perdu] {$\omega$}
+  child { node (alpha) [perdu] {$\alpha$}
+    child { node (A) {$A$} }
+    child { node (B) {$B$} } }
+  child { node (beta) [perdu] {$\beta$}
+    child { node (C) {$C$} }
+    child { node (D) {$D$} } };
+\end{tikzpicture}
+\caption{Mon stemma codicum}
+     \label{fig:stemma}
+ \end{figure}
+
+\section{Partie thematique}
+
+ Morbi suscipit sapien in est cursus, sed vulputate arcu sagittis. Curabitur placerat est fermentum rutrum porttitor\footnote{Une autre note de bas de page}. Sed in malesuada ex. Nunc ultrices cursus neque, id sodales elit pretium id. Morbi at nisi vitae tellus tincidunt iaculis eget ut dolor. Sed at lorem libero. Aenean venenatis diam in quam iaculis vulputate. Nunc ut nisi non massa ultrices posuere vitae non arcu.
+
+\begin{tikzpicture}[
+  every node/.style={font=\large},
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=2.2cm},
+  level distance=1.5cm
+]
+\node (atre) {Atrée}
+  child { node (agam) {Agamemnon}
+    child { node {Electre} }
+    child { node {Oreste} }
+    child { node {Iphigénie} } }
+  child { node (mene) {Ménélas} };
+
+\node (clyt) [right=1.5cm of agam] {Clytemnestre};
+\node (helen) [right=1.5cm of mene] {Hélène};
+
+\draw (agam) -- (clyt);
+\draw (mene) -- (helen);
+\end{tikzpicture}
+
+\begin{itemize}
+    \item mon premier item
+    \begin{itemize}
+        \item un sous item
+        \item encore un sous item
+    \end{itemize}
+    \item encore un item
+\end{itemize}
+ 
+ Duis sagittis scelerisque urna. Fusce tempus id turpis in facilisis. Donec lobortis venenatis purus. Aliquam cursus nisl eget sapien tristique gravida. Praesent ut malesuada dolor. Nunc nec vestibulum tellus, vitae posuere massa. Mauris molestie in erat at finibus. Sed consectetur, diam non mattis faucibus, dolor ante rhoncus tortor, sit amet fermentum dolor lacus vitae ex\footnote{et encore une autre.}.
+
+\begin{enumerate}
+    \item mon premier element
+    \item mon second element
+    \item etc
+\end{enumerate}
+ 
+
+Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu.
+
+\begin{quote}
+    \tiny
+    Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu.Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu.Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu.Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu.Nulla facilisi. Etiam sodales metus tristique consequat vulputate. Duis non posuere urna, vitae semper dui. In malesuada orci leo, eget consectetur turpis lacinia eu.
+\end{quote}
+
+Pellentesque pharetra elit id magna iaculis finibus. Aliquam ante purus, volutpat eu suscipit at, finibus in diam. Cras nulla metus, ornare sit amet augue sit amet, luctus lacinia massa. Maecenas sit amet velit urna. Nam sollicitudin consectetur dui, et pulvinar ipsum vehicula non.
+
+Pellentesque aliquet, odio vitae hendrerit sagittis, justo nunc vulputate elit, at ornare tortor nulla eu nisi. Nunc feugiat, metus vitae condimentum pretium, nibh diam pellentesque purus, sit amet lacinia augue felis ac est. Proin semper sodales aliquet\footnote{\href{https://tex.stackexchange.com/questions/52368/how-can-i-insert-by-bib-file-into-my-tex-file}{Cliquer ici pour voir la page}}. Phasellus viverra sollicitudin enim id suscipit. Etiam commodo, nunc eget commodo hendrerit, justo lorem pharetra est, vitae vulputate risus est vitae erat. Aenean rutrum velit placerat sem placerat faucibus. Aliquam nibh nisi, auctor vitae condimentum id, accumsan nec sapien\footnote{Voir \url{https://www.overleaf.com/learn/latex/Font\_sizes\%2C\_families\%2C\_and\_styles}}.
+
+
+Duis viverra eu nunc sed cursus. Aenean a mi eget odio posuere lacinia a ac purus (voir section \ref{sectionsurlesmachins}. 
+
+\begin{table}[]
+    \centering
+    \tiny
+    \begin{tabular}{|c||l|c|r|}
+        \hline
+        contenu 1 & contenucontenu 2 & contenu 5 & contenucontenu 6 \\\hline
+        contenu 3 & contenu 4 & contenu 7 & contenu 8 \\
+        contenu 3 & contenu 4 & contenu 7 & contenu 8 \\
+        contenu 3 & contenu 4 & contenu 7 & contenu 8 \\
+        contenu 3 & contenu 4 & contenu 7 & contenu 8
+    \end{tabular}
+    \caption{Le titre de mon tableau}
+    \label{tab:placeholder}
+\end{table}
+
+
+
+
+
+\section{Conclusion}
+
+
+\clearpage
+
+\printbibliography[title=Bibliographie]
+
+% \printbibliography[keyword=comput, title=Ouvrages computationnels]
+% \printbibliography[keyword=numerique, title=Ouvrages en histoire du numérique]
+
+
+% \printbibliography[type=book, title=Monographies]
+% \printbibliography[type=article, title=Articles]
+
+% Niveau 1 : Ouvrages computationnels
+\section{Ouvrages computationnels}
+
+% Niveau 2 : monographies computationnelles
+\subsection{Monographies}
+\printbibliography[keyword=comput, type=book, heading=none]
+
+% Niveau 2 : articles computationnels
+\subsection{Articles}
+\printbibliography[keyword=comput, type=article, heading=none]
+
+% Niveau 1 : Ouvrages en histoire du numérique
+\section{Ouvrages en histoire du numérique}
+\printbibliography[keyword=numerique, heading=none]
+
+\printindex
+% \printindex[animaux]
+
+\clearpage
+
+\listoffigures
+\listoftables
+
+\end{document}

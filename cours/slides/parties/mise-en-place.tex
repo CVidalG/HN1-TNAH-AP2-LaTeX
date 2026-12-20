@@ -1,0 +1,95 @@
+% =============================================================================
+%  Mise en place · Éditeurs et compilateurs
+% =============================================================================
+\section{Mise en place · Éditeurs et compilateurs}
+\planpartie
+
+% -----------------------------------------------------------------------------
+\subsection{Overleaf, PLMlatex, TeXMaker}
+
+\begin{frame}{Overleaf, PLMlatex, TeXMaker}
+\footnotesize
+\begin{tabular}{@{}P{0.15}P{0.25}P{0.25}P{0.25}@{}}
+  \toprule
+  & \textbf{Overleaf (gratuit)} & \textbf{PLMlatex} & \textbf{TeXMaker} \\
+  \midrule
+  Type & en ligne & en ligne (Overleaf libre) & logiciel installé \\
+  \midrule
+  Accès & compte personnel & compte de l'établissement (RENATER) & TeX Live, MacTeX ou MiKTeX à installer \\
+  \midrule
+  Compilation & 10 s maximum & 10 min maximum & sans limite \\
+  \midrule
+  Collaboratif & 2 personnes maximum en simultané & illimité & par fichiers (Git, cloud) \\
+  \midrule
+  Pour & débuter ; modèles de revues & mémoire, thèse & hors ligne, gros documents \\
+  \bottomrule
+\end{tabular}
+
+\vfill
+{\scriptsize
+Modèles : \url{https://www.overleaf.com/latex/templates}, \enquote{Ouvrir comme modèle} ; ne jamais modifier le \texttt{.cls}.\\
+Documentation : \url{https://www.overleaf.com/learn} ; \url{https://ctan.org} ; en local, \texttt{texdoc nom-du-package}.\par}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{pdfLaTeX, XeLaTeX, LuaLaTeX}
+
+\begin{frame}{pdfLaTeX, XeLaTeX, LuaLaTeX}
+\footnotesize
+\begin{tabular}{@{}P{0.15}P{0.25}P{0.25}P{0.25}@{}}
+  \toprule
+  & \textbf{pdfLaTeX} & \textbf{XeLaTeX} & \textbf{LuaLaTeX} \\
+  \midrule
+  Polices & polices TeX (fontenc) & OpenType (fontspec) & OpenType (fontspec) \\
+  \midrule
+  Grec, arménien, MUFI & erreur sans packages dédiés & oui & oui \\
+  \midrule
+  Langues & babel & babel ou polyglossia & babel ou polyglossia \\
+  \midrule
+  Vitesse & rapide & moyenne & lente \\
+  \midrule
+  Pour & articles ; modèles qui l'imposent ; défaut d'Overleaf &
+    modèles qui l'imposent (ACH/CHR, template de l'École) &
+    nouveaux projets multilingues : mémoire, thèse, édition \\
+  \bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Ce qui change dans le préambule}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.36\textwidth}
+\begin{code}[pdfLaTeX]
+\usepackage[T1]{fontenc}
+\end{code}
+\end{column}
+\begin{column}{0.6\textwidth}
+\begin{code}[XeLaTeX ou LuaLaTeX]
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}   % équivalent de Times
+\end{code}
+\end{column}
+\end{columns}
+\bigskip
+\small Si un package n'est pas compatible avec votre compilateur, l'erreur sera
+précisée : il suffira d'essayer un autre compilateur.
+
+\vfill
+\voirfichier{cours/exemples/moteurs.tex}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\subsection{Compiler en ligne de commande}
+
+\begin{frame}[fragile]{Compiler en ligne de commande}
+\begin{terminal}
+latexmk -pdf main.tex         # pdfLaTeX
+latexmk -lualatex main.tex    # LuaLaTeX
+latexmk -xelatex main.tex     # XeLaTeX
+
+# à la main : compiler, Biber, compiler deux fois
+pdflatex main
+biber main
+pdflatex main
+pdflatex main
+\end{terminal}
+\end{frame}

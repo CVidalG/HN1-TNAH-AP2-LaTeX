@@ -1,0 +1,105 @@
+% =============================================================================
+%  index-chartes.tex : indexer des chartes médiévales
+%    1. Index des actes cités, classé par dépôt, fonds et cote   (renvoi aux pages)
+%    2. Table chronologique des actes, triée sur la date ISO      (renvoi aux actes)
+%    3. Index des noms qui renvoie au numéro d'acte, pas à la page
+%    4. Personnes médiévales classées au prénom
+%  Compilation : pdfLaTeX, deux fois (imakeidx lance makeindex tout seul).
+%  Actes, analyses et cotes : fictifs.
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{imakeidx}                % avant hyperref
+\usepackage{hyperref}
+
+\makeindex[name=cotes,   title=Index des actes cités, columns=1]
+\makeindex[name=chrono,  title=Table chronologique des actes, columns=1]
+\makeindex[name=nominum, title=Index des noms de personnes et de lieux, columns=2]
+
+% --- 3. Renvoyer au numéro d'acte ----------------------------------------------
+% \index note la page ; \indexacte note le numéro de l'acte en cours.
+% Il écrit directement dans le fichier .idx de l'index choisi (nominum par défaut).
+\newcounter{acte}
+\makeatletter
+\newcommand{\indexacte}[2][nominum]{%
+  \immediate\write\csname #1@idxfile\endcsname
+    {\string\indexentry{\unexpanded{#2}}{\theacte}}}
+\makeatother
+
+% --- 2. Chaque acte alimente la table chronologique ------------------------------
+% \acte{date ISO}{date en clair}{analyse}
+% La date ISO (AAAA-MM-JJ) sert de clé de tri : 1187-03-12 passe avant 1187-11-02,
+% alors qu'en tri alphabétique « 12 mars » passerait après « 2 novembre ».
+% Acte non daté : jour et mois à 00 (« 1150-00-00@[Vers 1150] »).
+\newcommand{\numacte}[1]{n\textsuperscript{o}~#1}   % affiche « no 4 » dans la table
+\newcommand{\acte}[3]{%
+  \refstepcounter{acte}%
+  \subsection*{\theacte. --- #2}%
+  \noindent\textit{#3.}\par\medskip
+  \indexacte[chrono]{#1@#2. #3|numacte}}
+
+\begin{document}
+
+\section*{Introduction}
+
+% --- 1. Actes cités, par dépôt ! fonds ! cote --------------------------------------
+% Clé de tri à gauche de @ : sans accent, nombres complétés par des zéros
+% (n002 < n012 < n105), pour que « no 2 » passe avant « no 12 ».
+Les originaux sont conservés aux Archives nationales, L~845,
+\numacte{2}\index[cotes]{Archives nationales!L 0845@L 845!n002@\numacte{2}},
+\numacte{12}\index[cotes]{Archives nationales!L 0845@L 845!n012@\numacte{12}}
+et \numacte{105}\index[cotes]{Archives nationales!L 0845@L 845!n105@\numacte{105}}.
+Une copie se trouve aux Archives départementales d'Eure-et-Loir, H~987%
+\index[cotes]{Archives departementales d'Eure-et-Loir@Archives départementales d'Eure-et-Loir!H 0987@H 987},
+une autre à la Bibliothèque nationale de France, ms. latin 5415%
+\index[cotes]{Bibliotheque nationale de France@Bibliothèque nationale de France!latin 05415@ms. latin 5415}
+et ms. latin 17048%
+\index[cotes]{Bibliotheque nationale de France@Bibliothèque nationale de France!latin 17048@ms. latin 17048}.
+
+% --- 4. Personnes médiévales au prénom -----------------------------------------
+% Usage : avant la fixation des noms de famille (vers 1500), on classe au prénom,
+% suivi de la qualité : « Jean, sire de Joinville ». Les souverains se suivent
+% par numéro : clé « Philippe 02 » pour Philippe II, « Philippe 04 » pour Philippe IV.
+% Un lieu reçoit son identification moderne entre parenthèses.
+
+\section*{Édition}
+
+\acte{1187-03-12}{1187, 12 mars}{Philippe Auguste, roi de France, confirme les biens
+de l'abbaye Saint-Martin}
+Philippus\indexacte{Philippe 02@Philippe II Auguste, roi de France}, Dei gratia
+Francorum rex, ecclesie Sancti Martini\indexacte{Saint-Martin (abbaye)} omnia
+bona sua confirmat. Actum Parisius\indexacte{Paris}.
+
+\acte{1150-00-00}{[Vers 1150]}{Hugues, seigneur de Montigny, donne à l'abbaye une
+vigne sise à Chartres}
+Ego Hugo, dominus de Montiniaco\indexacte{Hugues, seigneur de Montigny}%
+\indexacte{Montigny (Eure-et-Loir)}, do ecclesie Sancti
+Martini\indexacte{Saint-Martin (abbaye)} vineam apud
+Carnotum\indexacte{Chartres (Eure-et-Loir)}.
+
+\acte{1302-04-10}{1302, 10 avril}{Philippe le Bel, roi de France, prend l'abbaye
+sous sa protection}
+Philippus\indexacte{Philippe 04@Philippe IV le Bel, roi de France}, Francorum rex,
+abbatiam Sancti Martini\indexacte{Saint-Martin (abbaye)} in custodia nostra
+recipimus. Teste Philippo, priore\indexacte{Philippe, prieur de Saint-Martin}.
+
+\acte{1187-11-02}{1187, 2 novembre}{Hugues, seigneur de Montigny, renonce à ses
+droits sur le moulin de l'abbaye}
+Hugo de Montiniaco\indexacte{Hugues, seigneur de Montigny}%
+\indexacte{Montigny (Eure-et-Loir)} quitat molendinum Sancti
+Martini\indexacte{Saint-Martin (abbaye)}, presente Guillelmo
+abbate\indexacte{Guillaume, abbé de Saint-Martin}.
+
+\acte{1255-06-24}{1255, 24 juin}{Jean, sire de Joinville, atteste une vente faite
+à l'abbaye}
+Ego Johannes, dominus Joinville\indexacte{Jean, sire de Joinville}%
+\indexacte{Joinville (Haute-Marne)}\indexacte{Joinville, sire de|see{Jean}},
+notum facio venditionem factam ecclesie Sancti
+Martini\indexacte{Saint-Martin (abbaye)}.
+
+\printindex[cotes]
+\printindex[chrono]
+\printindex[nominum]
+
+\end{document}

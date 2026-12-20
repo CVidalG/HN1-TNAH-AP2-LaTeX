@@ -1,0 +1,66 @@
+% =============================================================================
+%  index-noms.tex : index des noms de personnes, « Nom, Prénom »
+%  Compilation : pdfLaTeX, deux fois (imakeidx lance makeindex tout seul).
+%  En local, si l'index n'apparaît pas : makeindex noms.idx, puis recompiler.
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{imakeidx}                % avant hyperref
+\usepackage{hyperref}
+
+\makeindex[name=noms, title=Index des noms de personnes, columns=2]
+
+% -----------------------------------------------------------------------------
+%  \personne[clé de tri]{Prénom}{Nom}   affiche « Prénom Nom »
+%  \personne*[clé de tri]{Prénom}{Nom}  affiche « Nom » seul
+%  Dans les deux cas, l'index reçoit « Nom, Prénom ».
+%  La clé de tri vaut « Nom, Prénom » par défaut ; on la donne à la main
+%  quand le nom contient un accent ou une particule à rejeter.
+% -----------------------------------------------------------------------------
+\NewDocumentCommand{\personne}{s O{#4, #3} m m}{%
+  \IfBooleanTF{#1}{#4}{#3~#4}%
+  \index[noms]{#2@#4, #3}}
+
+% Variante : nom en petites capitales, ou « Nom (Prénom) » comme dans les
+% bibliographies de l'École, en changeant seulement la partie après @ :
+%   \index[noms]{#2@\textsc{#4}, #3}      ou      \index[noms]{#2@#4 (#3)}
+
+\begin{document}
+
+\section*{Un index de noms de personnes}
+
+\subsection*{Même nom de famille}
+\personne{Chahan}{Vidal-Gorène} et \personne{Anne}{Vidal-Gorène} sont rangés
+au même nom, puis par prénom. \personne{Pierre}{Vidal} passe avant eux,
+\personne{Marc}{Vidale} après : le trait d'union compte comme une séparation
+de mots.
+
+\subsection*{Accents}
+Sans clé de tri, makeindex range les lettres accentuées après le z.
+\personne[Eluard, Paul]{Paul}{Éluard} reçoit donc la clé « Eluard, Paul »
+pour se placer entre \personne{Umberto}{Eco} et \personne{Annie}{Ernaux}.
+
+\subsection*{Particules}
+La particule \og de \fg{} est rejetée après le prénom :
+\personne[Gaulle, Charles de]{Charles de}{Gaulle}.
+L'article reste avec le nom : \personne{Jean de}{La Fontaine}.
+
+\subsection*{Homonymes}
+Deux personnes de même nom et prénom se distinguent par une précision
+entre parenthèses, dans la clé comme dans l'affichage :
+Jean Dupont\index[noms]{Dupont, Jean (1850-1920)}, médecin, et
+Jean Dupont\index[noms]{Dupont, Jean (né en 1962)}, historien.
+
+\subsection*{Renvoi}
+Un nom composé peut recevoir un renvoi depuis sa seconde partie :
+\index[noms]{Gorène|see{Vidal-Gorène}}voir l'index.
+
+\newpage
+\section*{Une autre page}
+On cite de nouveau \personne*{Chahan}{Vidal-Gorène} : le numéro de page
+s'ajoute à l'entrée existante.
+
+\printindex[noms]
+
+\end{document}
